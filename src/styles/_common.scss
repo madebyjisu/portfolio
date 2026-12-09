@@ -9,3 +9,13 @@ body {
 .inner {
   @include styles.inner;
 }
+
+// 세로 스크롤바 생성에 따른 레이아웃 밀림 방지
+html {
+  scrollbar-gutter: stable;
+}
+
+// 메인 페이지 가로 넘침 방지
+.home-page {
+    overflow-x: clip;
+}

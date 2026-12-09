@@ -219,3 +219,44 @@
     color: map.get(styles.$colors, 'ink/white');
   }
 }
+
+// ========================================
+// INTRO → INDEX 연결
+// ========================================
+
+.intro-sequence {
+  position: relative;
+  width: 100%;
+  background: styles.$color-primary;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+
+  .intro-sequence {
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+
+    >.intro {
+      position: relative;
+      z-index: 1;
+    }
+
+    >.index {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+
+      background: transparent;
+      z-index: 2;
+
+      .index-stage {
+        max-width: min(1920px,
+            calc(100dvh * 16 / 9));
+      }
+    }
+  }
+}

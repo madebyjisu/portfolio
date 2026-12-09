@@ -1,0 +1,366 @@
+@use 'sass:map';
+@use '../../styles' as *;
+
+.index {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: $color-primary;
+    overflow: clip;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // 1920 × 1080 디자인 비율
+    .index-stage {
+        position: relative;
+        width: 100%;
+        max-width: $desktop-width;
+        aspect-ratio: 16 / 9;
+        container-type: inline-size;
+    }
+
+    // ========================================
+    // LP 영역
+    // ========================================
+
+    .index-record {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .index-lp {
+        position: absolute;
+        left: -24.01%;
+        top: 7.78%;
+        width: 51.72%;
+    }
+
+    .index-ring {
+        position: absolute;
+        left: -24.11%;
+        top: 7.13%;
+        width: 52.71%;
+        aspect-ratio: 1;
+
+        border: 2px solid $color-accent;
+        border-radius: 50%;
+
+        pointer-events: none;
+    }
+
+    // ========================================
+    // 원형 재생바 애니메이션
+    // ========================================
+
+    .index-orbit {
+        position: absolute;
+
+        // 기존 원형 재생바와 동일한 위치 및 크기
+        left: -24.11%;
+        top: 7.13%;
+        width: 52.71%;
+        aspect-ratio: 1;
+
+        transform: rotate(var(--orbit-angle, -38.6deg));
+        transform-origin: center;
+        pointer-events: none;
+        will-change: transform;
+    }
+
+    .index-marker {
+        position: absolute;
+        top: 50%;
+        left: 100%;
+
+        width: 3.953%;
+        aspect-ratio: 1;
+
+        background: $color-white;
+        border: 1px solid $color-accent;
+        border-radius: 50%;
+
+        display: grid;
+        place-items: center;
+
+        transform: translate(-50%, -50%);
+
+        &::after {
+            content: '';
+            width: 45%;
+            aspect-ratio: 1;
+            background: $color-accent;
+            border-radius: 50%;
+        }
+    }
+
+    // 모션 감소 설정을 사용하는 사용자 배려
+    @media (prefers-reduced-motion: reduce) {
+        .index-orbit {
+            transform: rotate(-38.6deg);
+        }
+    }
+
+    .index-current-track {
+        position: absolute;
+        left: 11.72%;
+        top: 52.96%;
+
+        display: flex;
+        align-items: baseline;
+        gap: 0.52cqw;
+
+        color: $color-black;
+
+        .track-number {
+            @include text-style('Portfolio/Index/Track number');
+            font-size: 1.042cqw;
+        }
+
+        .track-name {
+            @include text-style('Portfolio/Main/Card title');
+            font-size: 1.667cqw;
+        }
+    }
+
+    .index-duration {
+        position: absolute;
+        left: 19.01%;
+        top: 94.72%;
+
+        display: flex;
+        align-items: center;
+        gap: 0.625cqw;
+
+        @include text-style('orbit');
+        font-size: 0.833cqw;
+
+        color: map.get($colors, 'ink/tracklist');
+
+        span:first-child {
+            color: $color-text;
+        }
+
+        .separator {
+            color: map.get($colors, 'ink/track-separator');
+        }
+    }
+
+    // ========================================
+    // 메인 타이틀 및 소개
+    // ========================================
+
+    .index-content {
+        position: absolute;
+        left: 45.31%;
+        top: 17.04%;
+        right: 4%;
+    }
+
+    .index-title {
+        @include text-style('Portfolio/Main/Display');
+
+        font-size: 6.77cqw;
+        color: $color-black;
+        white-space: nowrap;
+    }
+
+    .index-description {
+        @include text-style('Portfolio/Main/Introduction');
+
+        margin-top: 0.88cqw;
+        font-size: 1.042cqw;
+
+        color: map.get($colors, 'ink/tracklist');
+        word-break: keep-all;
+    }
+
+    // ========================================
+    // TRACKLIST
+    // ========================================
+
+    .index-tracklist {
+        margin-top: 3.54cqw;
+        width: 40.63cqw;
+    }
+
+    .tracklist-title {
+        @include text-style('Portfolio/Index/Tracklist');
+
+        font-size: 1.667cqw;
+        color: $color-indigo;
+        margin-bottom: 0.42cqw;
+    }
+
+    .tracklist {
+        display: flex;
+        flex-direction: column;
+        gap: 1.302cqw;
+
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .track-button {
+        display: flex;
+        align-items: center;
+        gap: 1.667cqw;
+
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+
+        text-align: left;
+        cursor: pointer;
+
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateX(8px);
+
+            .track-title {
+                color: $color-accent;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 6px;
+        }
+    }
+
+    .track-thumbnail {
+        flex-shrink: 0;
+
+        width: 4.531cqw;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .track-info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.208cqw;
+        min-width: 0;
+    }
+
+    .track-title {
+        @include text-style('Portfolio/Index/Menu');
+
+        font-size: 1.354cqw;
+        color: $color-black;
+
+        transition: color 0.3s ease;
+    }
+
+    .track-description {
+        @include text-style('Portfolio/Index/Menu description');
+
+        font-size: 0.938cqw;
+        color: map.get($colors, 'ink/tracklist');
+        word-break: keep-all;
+    }
+
+    .track-duration {
+        @include text-style('orbit');
+
+        flex-shrink: 0;
+        font-size: 0.833cqw;
+        color: map.get($colors, 'ink/duration');
+    }
+
+    // ========================================
+    // 모바일 기본 레이아웃
+    // ========================================
+
+    @include mobile {
+        display: block;
+        padding: 48px 20px;
+
+        .index-stage {
+            aspect-ratio: auto;
+        }
+
+        .index-record {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .index-lp {
+            width: 280px;
+            left: 50%;
+            top: -100px;
+            transform: translateX(-50%);
+        }
+
+        .index-ring,
+        .index-orbit,
+        .index-marker,
+        .index-duration,
+        .index-current-track {
+            display: none;
+        }
+
+        .index-content {
+            position: relative;
+            inset: auto;
+        }
+
+        .index-title {
+            font-size: clamp(34px, 8vw, 58px);
+            white-space: normal;
+        }
+
+        .index-description {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        .index-tracklist {
+            width: 100%;
+            margin-top: 36px;
+        }
+
+        .tracklist-title {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .tracklist {
+            gap: 20px;
+        }
+
+        .track-button {
+            gap: 14px;
+        }
+
+        .track-thumbnail {
+            width: 58px;
+        }
+
+        .track-info {
+            gap: 4px;
+        }
+
+        .track-title {
+            font-size: 18px;
+        }
+
+        .track-description {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .track-duration {
+            font-size: 11px;
+        }
+    }
+}
