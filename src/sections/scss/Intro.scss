@@ -1,0 +1,221 @@
+@use 'sass:map';
+@use '../../styles' as styles;
+
+.intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: styles.$color-primary;
+  overflow: hidden;
+
+  .intro-stage {
+    position: absolute;
+    width: styles.$desktop-width;
+    height: 1080px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%) scale(var(--intro-scale, 1));
+    transform-origin: bottom center;
+  }
+
+  .lp {
+    position: absolute;
+    left: 50%;
+    top: -7%;
+    width: 53%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .lp-img img {
+    width: 100%;
+    height: auto;
+  }
+
+  .lp-text {
+    position: absolute;
+    inset: 0;
+    color: styles.$color-text;
+  }
+
+  .lp-text p {
+    position: absolute;
+  }
+
+  .lp-title {
+    top: 22%;
+    left: 15%;
+
+    @include styles.text-style('Portfolio/Cover/Record title');
+    font-size: 63px;
+    line-height: 1;
+  }
+
+  .lp-copyright {
+    top: 34.5%;
+    left: 15%;
+
+    @include styles.text-style('Portfolio/Cover/Rights');
+    font-size: 19px;
+  }
+
+  .lp-signature {
+    top: 15%;
+    left: 57%;
+
+    @include styles.font-family(styles.$font-mona12);
+    font-size: 63px;
+    font-weight: 400;
+  }
+
+  .lp-slogan {
+    top: 40%;
+    right: 8%;
+
+    @include styles.font-family(styles.$font-pretendard);
+    font-size: 43px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: right;
+  }
+
+  .lp-edition {
+    top: 48.5%;
+    right: 8%;
+
+    @include styles.font-family(styles.$font-pretendard);
+    font-size: 18px;
+    font-weight: 300;
+    text-align: right;
+  }
+
+  .cover {
+    position: absolute;
+    left: 17.29%;
+    bottom: 0;
+
+    width: 64.32%;
+    height: 52%;
+
+    background: styles.$color-text;
+    z-index: 2;
+  }
+
+  .cover-header {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    text-align: center;
+    color: map.get(styles.$colors, 'ink/white');
+  }
+
+  .cover-logo {
+    position: absolute;
+    width: 43.35%;
+    left: 50%;
+    top: 11%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .cover-logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cover-nav {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 78%;
+    color: map.get(styles.$colors, 'ink/sleeve-menu');
+    z-index: 3;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+      color 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-list li a:hover {
+    color: map.get(styles.$colors, 'ink/white');
+    transform: translateY(-5px);
+  }
+
+  .nav-title {
+    @include styles.text-style('Portfolio/Cover/Menu');
+  }
+
+  .nav-desc {
+    @include styles.font-family(styles.$font-dm-sans);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .cover-scroll {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @include styles.font-family(styles.$font-mona12);
+    font-size: 20px;
+    font-weight: 400;
+    color: map.get(styles.$colors, 'ink/white');
+  }
+
+  .cover-scroll img {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 16px;
+    transform: translateX(-50%);
+  }
+
+  .cover-credit {
+    position: absolute;
+    right: 4%;
+    bottom: 9%;
+
+    @include styles.text-style('Portfolio/Cover/Credit');
+    text-align: right;
+    color: map.get(styles.$colors, 'ink/white');
+  }
+
+  .cover-name {
+    position: absolute;
+    right: 4%;
+    bottom: 3%;
+
+    @include styles.text-style('Portfolio/Cover/Artist large');
+    font-size: 36px;
+    text-align: right;
+    color: map.get(styles.$colors, 'ink/white');
+  }
+}

@@ -1,0 +1,45 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'variables' as tokens;
+
+@mixin font-family($family: tokens.$font-default) {
+  font-family: $family;
+}
+
+@mixin text-style($name) {
+  $style: map.get(tokens.$text-styles, $name);
+
+  @if $style == null {
+    @error 'Unknown text style: #{$name}';
+  }
+
+  @include font-family(list.nth($style, 1));
+  font-size: list.nth($style, 2);
+  line-height: list.nth($style, 3);
+  font-weight: list.nth($style, 4);
+  letter-spacing: list.nth($style, 5);
+}
+
+@mixin inner($width: tokens.$inner-width, $gutter: 0px) {
+  inline-size: calc(100% - 2 * #{$gutter});
+  max-inline-size: $width;
+  margin-inline: auto;
+}
+
+@mixin mobile {
+  @media (width < #{map.get(tokens.$breakpoints, tablet)}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (#{map.get(tokens.$breakpoints, tablet)} <= width < #{map.get(tokens.$breakpoints, desktop)}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= #{map.get(tokens.$breakpoints, desktop)}) {
+    @content;
+  }
+}

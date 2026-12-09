@@ -1,0 +1,153 @@
+@use 'sass:map';
+
+// Local color variables from Figma: Portfolio · UI / Default.
+$colors: (
+  'accent/archive': #6498A3,
+  'accent/coral': #FF654F,
+  'accent/indigo': #292DAB,
+  'accent/letter': #548792,
+  'accent/role': #A8DCE7,
+  'ink/black': #000000,
+  'ink/cover-credit': #F2F2F2,
+  'ink/duration': #868686,
+  'ink/on-dark': #E6E6E6,
+  'ink/placeholder': #949494,
+  'ink/player-time': #9B9B9B,
+  'ink/primary': #303030,
+  'ink/secondary': #565656,
+  'ink/sleeve-menu': #C0C0C0,
+  'ink/sleeve-note': #BEBEBE,
+  'ink/timeline': #B3B3B3,
+  'ink/track-separator': #686868,
+  'ink/tracklist': #636363,
+  'ink/white': #FFFFFF,
+  'ink/work': #404040,
+  'ink/work-keyword': #517177,
+  'line/contact': rgba(#6498A3, 0.2),
+  'line/divider': #CDCDCA,
+  'line/media': #C9C8C0,
+  'line/skill-card': rgba(#292DAB, 0.45),
+  'line/timeline': rgba(#FF654F, 0.6),
+  'surface/cream': #FFFDF5,
+  'surface/header-sky': rgba(#D4E7EB, 0.8),
+  'surface/header-white': rgba(#FFFFFF, 0.25),
+  'surface/media': #E7E6DF,
+  'surface/photo-placeholder': #D9D9D9,
+  'surface/sky': #D4E7EB,
+);
+
+$color-primary: map.get($colors, 'surface/sky');
+$color-background: map.get($colors, 'surface/cream');
+$color-text: map.get($colors, 'ink/primary');
+$color-accent: map.get($colors, 'accent/coral');
+$color-muted: map.get($colors, 'ink/secondary');
+
+$color-media: map.get($colors, 'surface/media');
+$color-border: map.get($colors, 'line/divider');
+$color-media-border: map.get($colors, 'line/media');
+$color-archive: map.get($colors, 'accent/archive');
+$color-indigo: map.get($colors, 'accent/indigo');
+$color-white: map.get($colors, 'ink/white');
+$color-black: map.get($colors, 'ink/black');
+
+// Layout
+$detail-nav-height: 80px;
+$detail-section-padding: 96px;
+$detail-section-padding-compact: 80px;
+
+// Feature layout
+$feature-image-width: 820px;
+$feature-text-width: 520px;
+$feature-gap: 60px;
+
+// Responsive gutter (반응형 제안값)
+$gutter-desktop: 40px;
+$gutter-tablet: 32px;
+$gutter-mobile: 20px;
+
+// Border radius
+$radius-button: 4px;
+$radius-media: 8px;
+$radius-card: 12px;
+
+$desktop-width: 1920px;
+$inner-width: 1400px;
+$header-height: 90px;
+
+$breakpoints: (
+  tablet: 768px,
+  desktop: 1280px,
+);
+
+$font-pretendard: 'Pretendard', system-ui, sans-serif;
+$font-default: $font-pretendard;
+$font-suite: 'SUITE Variable', $font-default;
+$font-mona12: 'Mona12', monospace;
+$font-orbit: 'Orbit', $font-default;
+$font-dm-sans: 'DM Sans', $font-default;
+$font-raleway: 'Raleway', $font-default;
+$font-archivo: 'Archivo', $font-default;
+$font-jetbrains-mono: 'JetBrains Mono', monospace;
+$font-oswald: 'Oswald', $font-default;
+$font-lora: 'Lora', Georgia, serif;
+
+// Figma text style name: (family, size, line height, weight, letter spacing).
+// Auto line height is preserved as normal. Percent tracking is relative to font size.
+$text-styles: (
+  'orbit': ($font-orbit, 16px, normal, 400, 0),
+  'DMsans': ($font-dm-sans, 20px, normal, 400, 0),
+  'raleway': ($font-raleway, 20px, normal, 400, 0),
+  'Portfolio/Cover/Outer credit': ($font-archivo, 32px, normal, 400, 0),
+  'Portfolio/Cover/Artist large': ($font-archivo, 64px, normal, 600, 0),
+  'Portfolio/Cover/Menu': ($font-jetbrains-mono, 28px, normal, 400, 0),
+  'Portfolio/Cover/Archive': ($font-archivo, 20px, normal, 600, 0),
+  'Portfolio/Cover/Copyright': ($font-archivo, 14px, normal, 400, 0),
+  'Portfolio/Cover/Artist': ($font-oswald, 36px, normal, 600, 0),
+  'Portfolio/Cover/Credit': ($font-archivo, 12px, normal, 400, 0),
+  'Portfolio/Cover/Record title': ($font-dm-sans, 64px, 1.03, 500, 0),
+  'Portfolio/Cover/Rights': ($font-dm-sans, 20px, normal, 300, 0),
+  'Portfolio/Index/Tracklist': ($font-oswald, 32px, normal, 500, 0),
+  'Portfolio/Main/Introduction': ($font-orbit, 20px, normal, 400, 0),
+  'Portfolio/Index/Menu': ($font-raleway, 26px, normal, 500, 0),
+  'Portfolio/Index/Menu description': ($font-orbit, 18px, normal, 400, 0),
+  'Portfolio/Main/Card title': ($font-raleway, 32px, normal, 500, 0),
+  'Portfolio/Index/Track number': ($font-raleway, 20px, normal, 500, 0),
+  'Portfolio/Main/Display': ($font-lora, 130px, 0.87, 500, 0),
+  'Portfolio/Header/Main navigation': ($font-raleway, 28px, normal, 400, 0),
+  'Portfolio/Main/About title': ($font-raleway, 64px, normal, 500, 0),
+  'Portfolio/Main/Small label': ($font-raleway, 15px, normal, 400, 0),
+  'Portfolio/About/Trait description': ($font-orbit, 14px, normal, 400, 0),
+  'Portfolio/About/Trait title': ($font-lora, 24px, normal, 400, 0),
+  'Portfolio/About/Timeline': ($font-orbit, 13px, normal, 400, 0),
+  'Portfolio/Skills/Tools': ($font-orbit, 15px, normal, 400, 0),
+  'Portfolio/Skills/Description': ($font-raleway, 20px, 1.5, 400, 0),
+  'Portfolio/Works/Project title': ($font-orbit, 45px, normal, 400, 0),
+  'Portfolio/Works/Track': ($font-raleway, 16px, normal, 400, 0),
+  'Portfolio/Main/Subtitle': ($font-raleway, 18px, normal, 400, 0),
+  'Portfolio/Works/Keywords': ($font-raleway, 11px, normal, 400, 0),
+  'Portfolio/Works/Archive label': ($font-raleway, 11px, normal, 300, 0),
+  'Portfolio/Player/Album title': ($font-raleway, 18px, normal, 500, 0),
+  'Portfolio/Player/Artist': ($font-raleway, 13px, normal, 400, 0),
+  'Portfolio/Contact/Mail': ($font-raleway, 45px, normal, 600, 0),
+  'Portfolio/Contact/Invitation': ($font-lora, 32px, normal, 600, 0),
+  'Portfolio/Contact/Label': ($font-raleway, 12px, normal, 400, 0),
+  'Portfolio/Contact/Closing': ($font-raleway, 28px, normal, 600, 0),
+  'Portfolio/Header/Detail wordmark': ($font-raleway, 32px, normal, 400, 0),
+  'Portfolio/Header/Detail navigation': ($font-raleway, 24px, normal, 400, 0),
+  'Portfolio/Detail/Display compact leading': ($font-raleway, 92px, normal, 400, 0),
+  'Portfolio/Detail/Project subtitle': ($font-orbit, 34px, normal, 400, 0),
+  'Portfolio/Detail/Section navigation': ($font-raleway, 19px, normal, 400, 0),
+  'Portfolio/Detail/Section title': ($font-orbit, 40px, normal, 400, 0),
+  'Portfolio/Detail/Overview title KR': ($font-pretendard, 25px, 1.55, 500, 0),
+  'Portfolio/Detail/Role title KR': ($font-pretendard, 28px, 1.55, 500, 0),
+  'Portfolio/Detail/Tech stack': ($font-raleway, 24px, 1.55, 400, 0),
+  'Portfolio/Detail/Caption': ($font-raleway, 16px, normal, 500, 0),
+  'Portfolio/Detail/Feature title': ($font-orbit, 34px, 1.55, 400, 0),
+  'Portfolio/Detail/Feature technology': ($font-raleway, 18px, 1.55, 500, 0),
+  'Portfolio/Detail/Issue title': ($font-orbit, 30px, 1.55, 400, 0),
+  'Portfolio/Detail/Display': ($font-raleway, 92px, 1.55, 400, 0),
+  'Portfolio/Detail/Feature body KR': ($font-pretendard, 22px, 1.55, 400, 0),
+  'Portfolio/Detail/Technology KR': ($font-pretendard, 18px, 1.55, 500, 0),
+  'Portfolio/Detail/Display long title': ($font-raleway, 62px, 1.55, 400, 0),
+  'Portfolio/Detail/Body KR': ($font-pretendard, 20px, 1.55, 400, 0),
+);

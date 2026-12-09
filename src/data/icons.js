@@ -1,0 +1,23 @@
+// Public URLs for the original SVG exports from the portfolio design.
+export const icons = {
+  playerNext: '/icons/player-next.svg',
+  playerPrevious: '/icons/player-prev.svg',
+  playerPause: '/icons/player-pause.svg',
+  playerRepeat: '/icons/player-repeat.svg',
+  playerQueue: '/icons/player-queue.svg',
+  arrowUpRight: '/icons/arrow-up-right.svg',
+  arrowDown: '/icons/arrow-down.svg',
+  arrowLeft: '/icons/arrow-left.svg',
+  arrowRight: '/icons/arrow-right.svg',
+  illustrator: '/icons/illustrator.svg',
+  photoshop: '/icons/photoshop.svg',
+  figma: '/icons/figma.svg',
+  react: '/icons/react.svg',
+  jquery: '/icons/jquery.svg',
+  javascript: '/icons/javascript.svg',
+  html5: '/icons/html5.svg',
+  css: '/icons/css.svg',
+  gsap: '/icons/gsap.svg',
+  github: '/icons/github.svg',
+  chatgpt: '/icons/chatgpt.svg',
+}

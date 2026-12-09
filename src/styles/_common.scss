@@ -1,0 +1,11 @@
+@use 'index' as styles;
+
+body {
+  min-block-size: 100vh;
+  background-color: styles.$color-background;
+  color: styles.$color-text;
+}
+
+.inner {
+  @include styles.inner;
+}

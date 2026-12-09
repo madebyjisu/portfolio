@@ -1,0 +1,5 @@
+@use 'mixins';
+
+body {
+  @include mixins.font-family;
+}
