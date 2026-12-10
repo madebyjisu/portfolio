@@ -1,0 +1,145 @@
+@use 'sass:map';
+@use '../../styles' as *;
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    height: $header-height;
+
+    transition: background-color 0.4s ease;
+
+    backdrop-filter: blur(12px);
+
+    // ABOUT ME / WORKS / CONTACT
+    &.cream {
+        background-color: rgba($color-background, 0.9);
+    }
+
+    // SKILL
+    &.sky {
+        background-color: map.get(
+            $colors,
+            'surface/header-sky'
+        );
+    }
+
+    .header-inner {
+        width: 100%;
+        max-width: $desktop-width;
+        height: 100%;
+
+        margin: 0 auto;
+        padding-inline: clamp(24px, 6.25vw, 120px);
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    // ========================================
+    // 로고
+    // ========================================
+
+    .header-logo {
+        font-family: $font-suite;
+        font-size: clamp(26px, 1.875vw, 36px);
+        font-weight: 700;
+
+        color: $color-text;
+        text-decoration: none;
+    }
+
+    // ========================================
+    // 내비게이션
+    // ========================================
+
+    .header-nav ul {
+        display: flex;
+        align-items: center;
+
+        gap: clamp(24px, 3.33vw, 64px);
+
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .header-nav a {
+        @include text-style(
+            'Portfolio/Header/Main navigation'
+        );
+
+        font-size: clamp(16px, 1.458vw, 28px);
+
+        color: $color-text;
+        text-decoration: none;
+        white-space: nowrap;
+
+        transition: color 0.3s ease;
+
+        &:hover,
+        &.active {
+            color: $color-accent;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 5px;
+        }
+    }
+
+    // ========================================
+    // TABLET
+    // ========================================
+
+    @include tablet {
+        .header-inner {
+            padding-inline: $gutter-tablet;
+        }
+
+        .header-nav ul {
+            gap: 24px;
+        }
+    }
+
+    // ========================================
+    // MOBILE
+    // ========================================
+
+    @include mobile {
+        .header-inner {
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+
+            padding-inline: $gutter-mobile;
+        }
+
+        .header-logo {
+            font-size: 24px;
+        }
+
+        .header-nav {
+            width: 100%;
+        }
+
+        .header-nav ul {
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .header-nav a {
+            font-size: clamp(10px, 2.8vw, 14px);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-header,
+    .main-header .header-nav a {
+        transition: none;
+    }
+}

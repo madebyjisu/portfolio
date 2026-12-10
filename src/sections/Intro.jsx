@@ -118,45 +118,81 @@ export default function Intro() {
             scrollTrigger: {
               trigger: sequence,
               start: 'top top',
-              end: '+=2000',
-              scrub: 1,
+
+              // 화면 높이에 따른 스크롤 구간
+              end: () => `+=${sequence.clientHeight * 2.4}`,
+
+              // 스크롤 반응 속도
+              scrub: 0.25,
+
               pin: true,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+
+              // 챕터 단위 스크롤 효과
+              snap: {
+                snapTo: (progress, self) => {
+                  const indexReady =
+                    scrollTl.labels.indexReady /
+                    scrollTl.duration()
+
+                  if (self.direction > 0) {
+                    return progress < indexReady
+                      ? indexReady
+                      : progress
+                  }
+
+                  return progress > indexReady
+                    ? indexReady
+                    : 0
+                },
+
+                duration: {
+                  min: 0.4,
+                  max: 0.7,
+                },
+
+                delay: 0.8,
+                ease: 'power2.inOut',
+                inertia: false,
+              },
             },
           })
 
-          // 케이스 아래로 이동
+          // 1. INTRO 시작
+          scrollTl.addLabel('introStart')
+
+          // 2. 케이스 빠르게 아래로 이동
           scrollTl.to(cover, {
             yPercent: 110,
-            duration: 1,
+            duration: 0.35,
             ease: 'none',
           })
 
-          // LP 텍스트 사라지기
+          // 3. LP판 텍스트 사라지기
           scrollTl.to(lpText, {
             opacity: 0,
-            duration: 0.4,
+            duration: 0.25,
             ease: 'none',
           }, '<')
 
-          // INDEX LP 위치와 크기에 정확하게 맞추기
+          // 4. LP판 INDEX 위치로 이동
           scrollTl.to(lp, {
             x: () => getLpTarget().x,
             y: () => getLpTarget().y,
             scale: () => getLpTarget().scale,
-            duration: 1.5,
+            duration: 0.5,
             ease: 'none',
           })
 
-          // INDEX 콘텐츠 등장
+          // 5. INDEX 콘텐츠 빠르게 등장
           scrollTl.to(index, {
             autoAlpha: 1,
-            duration: 0.6,
+            duration: 0.25,
             ease: 'none',
           })
 
-          // 같은 위치에서 LP판 교체
+          // 6. LP판 교체
           scrollTl.set(indexLp, {
             autoAlpha: 1,
           })
@@ -164,6 +200,14 @@ export default function Intro() {
           scrollTl.set(stage, {
             autoAlpha: 0,
           }, '<')
+
+          // 7. INDEX 완성 지점
+          scrollTl.addLabel('indexReady')
+
+          // 8. INDEX 화면 유지 구간
+          scrollTl.to({}, {
+            duration: 0.85,
+          })
 
           ScrollTrigger.refresh()
         })
@@ -263,6 +307,7 @@ export default function Intro() {
           </div>
         </div>
       </section>
+      <Index />
     </div>
 
   )

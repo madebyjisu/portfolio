@@ -19,3 +19,17 @@ html {
 .home-page {
     overflow-x: clip;
 }
+
+// ========================================
+// 메인 콘텐츠 공통 레이아웃
+// ========================================
+
+.main-content {
+    position: relative;
+    background: styles.$color-background;
+
+    > section {
+        scroll-margin-top: styles.$header-height;
+    }
+}
+

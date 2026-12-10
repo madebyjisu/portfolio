@@ -1,0 +1,414 @@
+@use 'sass:map';
+@use '../../styles' as *;
+
+.skill {
+    position: relative;
+
+    width: 100%;
+    background: $color-primary;
+
+    // 카드 3개를 감상할 수 있는 스크롤 공간
+    min-height: calc(300svh - #{$header-height});
+
+    // ========================================
+    // 고정된 화면 영역
+    // ========================================
+
+    .skill-viewport {
+        position: sticky;
+        top: $header-height;
+
+        width: 100%;
+        height: calc(100svh - #{$header-height});
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: clip;
+    }
+
+    .skill-stage {
+        position: relative;
+
+        width: 100%;
+
+        max-width: min(
+            #{$desktop-width},
+            calc((100svh - #{$header-height}) * 1920 / 990)
+        );
+
+        aspect-ratio: 1920 / 990;
+        container-type: inline-size;
+    }
+
+    // ========================================
+    // 왼쪽 타이틀 영역
+    // ========================================
+
+    .skill-intro {
+        position: absolute;
+
+        left: 4.844%;
+        top: 22.02%;
+        width: 46%;
+    }
+
+    .skill-title {
+        @include text-style('Portfolio/Main/Display');
+
+        font-size: 6.77cqw;
+        color: $color-text;
+
+        white-space: nowrap;
+    }
+
+    .skill-intro-description {
+        @include text-style('Portfolio/Main/Introduction');
+
+        font-size: 1.042cqw;
+        line-height: 1.5;
+
+        margin-top: 0.73cqw;
+
+        color: map.get($colors, 'ink/tracklist');
+
+        word-break: keep-all;
+    }
+
+    // ========================================
+    // SCROLL DOWN 버튼
+    // ========================================
+
+    .skill-scroll-button {
+        @include text-style('raleway');
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 0.365cqw;
+
+        width: 13.698cqw;
+        height: 3.333cqw;
+
+        margin-top: 3.9cqw;
+
+        background: $color-text;
+        color: $color-accent;
+
+        font-size: 1.042cqw;
+
+        border: none;
+        border-radius: 100px;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+
+        img {
+            width: 1.25cqw;
+            height: 1.25cqw;
+
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            background: $color-black;
+
+            img {
+                transform: translateY(4px);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 4px;
+        }
+    }
+
+    // ========================================
+    // 오른쪽 카드 영역
+    // ========================================
+
+    .skill-card-area {
+        position: absolute;
+        inset: 0;
+
+        pointer-events: none;
+    }
+
+    .skill-card-track {
+        position: absolute;
+
+        left: 58.958%;
+        width: 34.792%;
+
+        // 첫 번째 DESIGN 카드가 중앙에 위치
+        // 위에는 WORKFLOW 카드가 일부 보이도록 배치
+        top: calc(21.616% - 31.458cqw);
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 4.115cqw;
+
+        pointer-events: auto;
+    }
+
+    // ========================================
+    // 공통 기술 카드
+    // ========================================
+
+    .skill-card {
+        position: relative;
+
+        flex-shrink: 0;
+
+        width: 100%;
+        height: 27.344cqw;
+
+        background: $color-text;
+        color: $color-white;
+
+        border-radius: 2.448cqw;
+    }
+
+    .skill-card-header {
+        position: absolute;
+
+        left: 9.73%;
+        right: 9.73%;
+        top: 9.714%;
+
+        h3 {
+            @include text-style('Portfolio/Main/Card title');
+
+            font-size: 1.667cqw;
+        }
+    }
+
+    .skill-tools {
+        @include text-style('Portfolio/Skills/Tools');
+
+        font-size: 0.781cqw;
+    }
+
+    // ========================================
+    // 기술 아이콘
+    // ========================================
+
+    .skill-icons {
+        position: absolute;
+
+        top: 36.762%;
+        left: 0;
+
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 1.823cqw;
+    }
+
+    .skill-icon {
+        display: block;
+
+        width: 3.125cqw;
+        height: 3.125cqw;
+
+        object-fit: contain;
+
+        &.icon-gsap,
+        &.icon-css {
+            width: 3.646cqw;
+        }
+    }
+
+    // ========================================
+    // 기술 설명
+    // ========================================
+
+    .skill-description {
+        position: absolute;
+
+        left: 11.377%;
+        right: 9%;
+        top: 57.714%;
+
+        @include text-style('Portfolio/Skills/Description');
+
+        font-size: 1.042cqw;
+
+        word-break: keep-all;
+    }
+
+    // ========================================
+    // TABLET / MOBILE / 모션 감소
+    // ========================================
+
+    @media (max-width: 1279px),
+           (prefers-reduced-motion: reduce) {
+
+        min-height: calc(100svh - #{$header-height});
+
+        padding: 64px $gutter-tablet;
+
+        .skill-viewport {
+            position: relative;
+            top: auto;
+
+            height: auto;
+            overflow: visible;
+
+            display: block;
+        }
+
+        .skill-stage {
+            max-width: 800px;
+            aspect-ratio: auto;
+
+            margin-inline: auto;
+        }
+
+        .skill-intro {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+
+            margin-bottom: 48px;
+        }
+
+        .skill-title {
+            font-size: clamp(42px, 8vw, 90px);
+        }
+
+        .skill-intro-description {
+            margin-top: 24px;
+
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .skill-scroll-button {
+            display: none;
+        }
+
+        .skill-card-area,
+        .skill-card-track {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+        }
+
+        .skill-card-track {
+            gap: 24px;
+        }
+
+        .skill-card {
+            height: auto;
+            min-height: 340px;
+
+            padding: 32px;
+
+            border-radius: 28px;
+
+            display: flex;
+            flex-direction: column;
+
+            &.duplicate {
+                display: none;
+            }
+        }
+
+        .skill-card-header,
+        .skill-icons,
+        .skill-description {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+        }
+
+        .skill-card-header h3 {
+            font-size: 26px;
+        }
+
+        .skill-tools {
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .skill-icons {
+            flex-wrap: wrap;
+
+            gap: 24px;
+            margin-block: 40px;
+        }
+
+        .skill-icon {
+            width: 52px;
+            height: 52px;
+
+            &.icon-gsap,
+            &.icon-css {
+                width: 60px;
+            }
+        }
+
+        .skill-description {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+    }
+
+    @include mobile {
+        padding: 48px $gutter-mobile;
+
+        .skill-title {
+            font-size: clamp(34px, 8.5vw, 64px);
+        }
+
+        .skill-intro-description {
+            font-size: 14px;
+        }
+
+        .skill-card {
+            min-height: auto;
+            padding: 26px 20px;
+        }
+
+        .skill-card-header h3 {
+            font-size: 21px;
+        }
+
+        .skill-tools {
+            font-size: 12px;
+        }
+
+        .skill-icons {
+            gap: 16px;
+            margin-block: 30px;
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+
+            &.icon-gsap,
+            &.icon-css {
+                width: 46px;
+            }
+        }
+
+        .skill-description {
+            font-size: 14px;
+        }
+    }
+}
