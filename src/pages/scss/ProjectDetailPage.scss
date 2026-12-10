@@ -600,7 +600,7 @@
             transition: color 0.25s ease;
 
             &:hover {
-                color: $color-accent;
+                color: $color-accent-on-dark;
             }
         }
     }
@@ -979,3 +979,53 @@
         }
     }
 }
+
+// PORTFOLIO_RESPONSIVE_V1: readable screenshots and section navigation.
+@media (max-width: 1279px) {
+  .project-detail-page {
+    .detail-navigation { overflow-x: auto; overscroll-behavior-x: contain; }
+    .detail-navigation ul { width: max-content; min-width: 100%; max-width: none; gap: 24px; }
+    .detail-navigation a { display: flex; align-items: center; min-height: 44px; }
+    .detail-metadata dd, .detail-role-card, .detail-tech-stack, .detail-feature-description { overflow-wrap: anywhere; }
+  }
+}
+@media (max-width: 1023px) {
+  .project-detail-page {
+    .detail-feature-row, .detail-feature-row.reverse { grid-template-columns: minmax(0,1fr); gap: 24px; .detail-feature-description { order: 1; } .detail-feature-media { order: 2; } }
+    .detail-three-columns { grid-template-columns: minmax(0,1fr); gap: 20px; }
+    .detail-role-card { min-height: 0; }
+  }
+}
+@media (max-width: 767px) {
+  .project-detail-page {
+    .detail-cover-buttons { gap: 10px; }
+    .detail-cover-title h1 { line-height: 1.2; }
+    .detail-feature-media { padding: 10px; gap: 12px; }
+    .detail-feature-media.auth-grid .detail-image img { height: auto; max-height: 220px; }
+    .detail-device-grid .detail-image img { height: auto; max-height: 260px; object-fit: contain; }
+    .detail-project-navigation .detail-inner { flex-wrap: wrap; gap: 14px; }
+    .detail-project-navigation a { min-height: 40px; display: inline-flex; align-items: center; }
+  }
+  .project-detail-page.compact .detail-cover-title h1 { line-height: 1.2; }
+}
+
+// PORTFOLIO_RESPONSIVE_V2: navigation aligned with content gutters.
+@media (max-width: 1279px) {
+  .project-detail-page .detail-navigation {
+    ul.detail-inner {
+      box-sizing: border-box;
+      width: max-content; min-width: 100%; max-width: none;
+      padding-inline: $gutter-tablet;
+      gap: clamp(24px, 3vw, 40px);
+      margin-inline: auto;
+    }
+    li { flex-shrink: 0; }
+  }
+}
+@media (max-width: 767px) {
+  .project-detail-page .detail-navigation ul.detail-inner {
+    padding-inline: $gutter-mobile;
+    gap: 24px;
+  }
+}
+

@@ -33,7 +33,7 @@ export default function HomePage() {
             if (!section) return
 
             const needsIntroPin = window.matchMedia(
-                '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
+                '(min-width: 1280px) and (prefers-reduced-motion: no-preference)'
             ).matches
 
             const sequence = document.querySelector('.intro-sequence')

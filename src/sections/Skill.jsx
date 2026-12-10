@@ -224,10 +224,7 @@ export default function Skill() {
                         >
                             SCROLL DOWN
 
-                            <img
-                                src={icons.arrowDown}
-                                alt=""
-                            />
+                            <span className="skill-scroll-icon" aria-hidden="true" />
                         </button>
 
                     </div>

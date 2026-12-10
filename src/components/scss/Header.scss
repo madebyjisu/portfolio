@@ -160,3 +160,13 @@
     > .main-header:has(a[href='#works'].active) {
     background-color: $color-primary;
 }
+
+// PORTFOLIO_RESPONSIVE_V1: larger touch targets, preserve the 90px sticky offset.
+@media (max-width: 767px) {
+  .main-header {
+    .header-inner { gap: 3px; padding-inline: 16px; }
+    .header-nav ul { gap: 4px; }
+    .header-nav a { display: flex; align-items: center; min-height: 40px; font-size: clamp(11px, 2.9vw, 14px); }
+  }
+}
+

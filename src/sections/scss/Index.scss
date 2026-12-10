@@ -364,3 +364,69 @@
         }
     }
 }
+
+// PORTFOLIO_RESPONSIVE_V1: keep the track list readable at smaller sizes.
+@media (min-width: 1280px) and (max-width: 1599px), (min-width: 1280px) and (max-height: 850px) {
+  .index {
+    .index-content { top: 10%; left: 44%; right: 3.5%; }
+    .index-title { font-size: 6cqw; }
+    .index-description { font-size: clamp(13px, 1.04cqw, 20px); line-height: 1.5; }
+    .index-tracklist { margin-top: 2.3cqw; width: 100%; }
+    .tracklist-title { font-size: clamp(20px, 1.67cqw, 32px); }
+    .tracklist { gap: 1cqw; }
+    .track-button { gap: 1.2cqw; }
+    .track-title { font-size: clamp(17px, 1.35cqw, 26px); }
+    .track-description { font-size: clamp(12px, .94cqw, 18px); line-height: 1.4; }
+    .track-duration, .index-duration { font-size: clamp(11px, .84cqw, 16px); }
+  }
+}
+@media (max-width: 1279px) {
+  .index {
+    display: block; min-height: 0; padding: 56px $gutter-tablet 64px;
+    .index-stage { max-width: 960px; margin-inline: auto; aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 32px; align-items: center; }
+    .index-record { position: relative; inset: auto; aspect-ratio: 1; height: auto; overflow: hidden; }
+    .index-lp { width: 90%; left: 5%; top: 0; transform: none; }
+    .index-ring, .index-orbit, .index-marker, .index-current-track, .index-duration { display: none; }
+    .index-content { position: relative; inset: auto; min-width: 0; }
+    .index-title { font-size: clamp(32px, 5.6vw, 70px); white-space: normal; line-height: 1.02; }
+    .index-description { font-size: 15px; line-height: 1.6; margin-top: 18px; }
+    .index-tracklist { width: 100%; margin-top: 28px; }
+    .tracklist-title { font-size: 26px; margin-bottom: 14px; }
+    .tracklist { gap: 16px; }
+    .track-button { gap: 12px; min-height: 58px; }
+    .track-thumbnail { width: 58px; }
+    .track-title { font-size: 18px; }
+    .track-description { font-size: 13px; line-height: 1.45; }
+    .track-duration { font-size: 12px; }
+  }
+}
+@media (max-width: 767px) {
+  .index {
+    padding: 40px $gutter-mobile 48px;
+    .index-stage { grid-template-columns: minmax(0,1fr); gap: 24px; }
+    .index-record { width: min(100%, 300px); margin-inline: auto; }
+    .index-title { font-size: clamp(34px, 8.5vw, 58px); }
+    .track-title { font-size: 17px; }
+    .track-thumbnail { width: 52px; }
+  }
+}
+
+// PORTFOLIO_RESPONSIVE_V2: compact tracklist without the LP on tablet/phone.
+@media (max-width: 1279px) {
+  .index {
+    .index-stage { display: block; max-width: 740px; }
+    .index-record { display: none; }
+    .index-content { width: 100%; }
+    .index-title { font-size: clamp(40px, 6vw, 72px); }
+    .index-tracklist { margin-top: 32px; }
+    .tracklist { gap: 18px; }
+  }
+}
+@media (max-width: 767px) {
+  .index {
+    .index-title { font-size: clamp(34px, 8.5vw, 58px); }
+    .index-tracklist { margin-top: 28px; }
+    .tracklist { gap: 14px; }
+  }
+}
+

@@ -5,6 +5,7 @@ $colors: (
   'accent/archive': #6498A3,
   'accent/coral': #A94030,
   'accent/coral-text': #A94030,
+  'accent/coral-on-dark': #D97662,
   'accent/indigo': #292DAB,
   'accent/letter': #548792,
   'accent/role': #A8DCE7,
@@ -42,6 +43,7 @@ $color-background: map.get($colors, 'surface/cream');
 $color-text: map.get($colors, 'ink/primary');
 $color-accent: map.get($colors, 'accent/coral');
 $color-accent-text: map.get($colors, 'accent/coral-text');
+$color-accent-on-dark: map.get($colors, 'accent/coral-on-dark');
 $color-muted: map.get($colors, 'ink/secondary');
 
 $color-media: map.get($colors, 'surface/media');

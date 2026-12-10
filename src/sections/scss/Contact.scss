@@ -636,3 +636,45 @@
         }
     }
 }
+
+// PORTFOLIO_RESPONSIVE_V1: readable postcard form and envelope.
+@media (min-width: 1280px) and (max-width: 1599px), (min-width: 1280px) and (max-height: 850px) {
+  .contact {
+    padding: 44px 52px;
+    .contact-stage { max-width: 1400px; aspect-ratio: auto; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: 28px; align-items: center; }
+    .contact-postcard { position: relative; inset: auto; width: 100%; aspect-ratio: auto; padding: 28px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px; }
+    .postcard-form, .postcard-info { position: relative; inset: auto; width: 100%; min-width: 0; }
+    .postcard-info { padding-top: 56px; }
+    .postcard-heading h2 { font-size: 38px; }
+    .postcard-heading p { font-size: 14px; }
+    .contact-fields { gap: 22px; margin-top: 24px; }
+    .contact-field { gap: 6px; > span { font-size: 14px; } input, textarea { font-size: 14px; } input { height: 36px; } textarea { --line-height: 29px; } }
+    .contact-greeting, .contact-links dt { font-size: 12px; }
+    .contact-invitation h3 { font-size: 25px; }
+    .contact-description { font-size: 14px; }
+    .contact-links { gap: 18px; margin-top: 24px; a { font-size: 14px; overflow-wrap: anywhere; img { width: 17px; height: 17px; } } }
+    .contact-send { width: 100%; height: 44px; margin-top: 24px; font-size: 15px; }
+    .contact-send-note { font-size: 12px; }
+    .contact-envelope { position: relative; inset: auto; width: 100%; container-type: inline-size; }
+    .letter-label { font-size: 1.69cqw; }
+    .letter-title { font-size: 4.308cqw; }
+    .letter-description { font-size: 2.462cqw; margin-top: 3.69cqw; p + p { margin-top: 2.46cqw; } }
+    .letter-signature { font-size: 2.769cqw; margin-top: 3.69cqw; }
+  }
+}
+@media (max-width: 1279px) {
+  .contact {
+    .contact-field input, .contact-field textarea { font-size: 16px; }
+    .contact-field input { min-height: 44px; }
+    .contact-send-note { font-size: 12px; }
+    .contact-links a { min-width: 0; }
+  }
+}
+@media (max-width: 767px) {
+  .contact {
+    .contact-postcard { padding: 24px 20px; }
+    .contact-envelope { width: 100%; }
+    .letter-description { font-size: clamp(10px, 2.7cqw, 16px); }
+  }
+}
+

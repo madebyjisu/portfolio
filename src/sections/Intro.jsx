@@ -89,7 +89,7 @@ export default function Intro({ skipEntrance = false }) {
     const mm = gsap.matchMedia()
 
     mm.add(
-      '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+      '(min-width: 1280px) and (prefers-reduced-motion: no-preference)',
       (context) => {
 
         // INDEX 초기 상태
