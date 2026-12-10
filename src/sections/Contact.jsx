@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '../hooks/gsap.js'
 import { icons } from '../data/icons.js'
 import './scss/Contact.scss'
@@ -40,6 +40,16 @@ function ContactField({
 
 export default function Contact() {
     const sectionRef = useRef(null)
+    // CONTACT_COPY_EMAIL_V1: clipboard is a convenience; the mailto link remains available.
+    const [copyStatus, setCopyStatus] = useState('idle')
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(email)
+            setCopyStatus('copied')
+        } catch {
+            setCopyStatus('error')
+        }
+    }
 
     // ========================================
     // 등장 애니메이션
@@ -203,7 +213,20 @@ export default function Contact() {
                         <dl className="contact-links">
 
                             <div>
-                                <dt>EMAIL</dt>
+                                <dt className="contact-email-label">
+                                    EMAIL
+                                    <button
+                                        type="button"
+                                        className="contact-copy"
+                                        onClick={copyEmail}
+                                        aria-label="이메일 주소 복사"
+                                    >
+                                        {copyStatus === 'copied' ? 'COPIED' : 'COPY'}
+                                    </button>
+                                    <span className="contact-copy-status" role="status">
+                                        {copyStatus === 'copied' ? '이메일 주소를 복사했습니다.' : copyStatus === 'error' ? '복사할 수 없습니다. 이메일 주소를 직접 선택해 복사해 주세요.' : ''}
+                                    </span>
+                                </dt>
                                 <dd>
                                     <a href={`mailto:${email}`}>
                                         {email}
