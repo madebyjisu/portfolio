@@ -14,7 +14,7 @@ const sleeveMenu = [
   ['04. CONTACT', "Let's Connect"],
 ]
 
-export default function Intro() {
+export default function Intro({ skipEntrance = false }) {
   const introRef = useRef(null)
   const stageRef = useRef(null)
   const lpRef = useRef(null)
@@ -118,6 +118,7 @@ export default function Intro() {
             scrollTrigger: {
               trigger: sequence,
               start: 'top top',
+              refreshPriority: 10,
 
               // 화면 높이에 따른 스크롤 구간
               end: () => `+=${sequence.clientHeight * 2.4}`,
@@ -136,13 +137,16 @@ export default function Intro() {
                     scrollTl.labels.indexReady /
                     scrollTl.duration()
 
-                  if (self.direction > 0) {
-                    return progress < indexReady
-                      ? indexReady
-                      : progress
+                  // INDEX 완성 이후에는 별도로 스냅하지 않음
+                  if (progress >= indexReady - 0.002) {
+                    return progress
                   }
 
-                  return progress > indexReady
+                  if (progress <= 0.002) {
+                    return 0
+                  }
+
+                  return self.direction > 0
                     ? indexReady
                     : 0
                 },
@@ -209,12 +213,19 @@ export default function Intro() {
             duration: 0.85,
           })
 
+          ScrollTrigger.sort()
           ScrollTrigger.refresh()
         })
 
         // ========================================
         // 4. 페이지 진입 애니메이션
         // ========================================
+        // 상세 페이지에서 메인 섹션으로 돌아오는 경우
+        // 최초 등장 애니메이션만 생략
+        if (skipEntrance) {
+          context.startScrollTimeline()
+          return
+        }
 
         gsap.timeline({
           defaults: {

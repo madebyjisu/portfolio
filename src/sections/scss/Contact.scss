@@ -1,0 +1,638 @@
+@use 'sass:map';
+@use '../../styles' as *;
+
+.contact {
+    position: relative;
+
+    width: 100%;
+    min-height: calc(100svh - #{$header-height});
+
+    background: $color-primary;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: clip;
+
+    // ========================================
+    // 전체 디자인 영역
+    // ========================================
+
+    .contact-stage {
+        position: relative;
+
+        width: 100%;
+        max-width: min(
+            #{$desktop-width},
+            calc((100svh - #{$header-height}) * 1920 / 990)
+        );
+
+        aspect-ratio: 1920 / 990;
+        container-type: inline-size;
+    }
+
+    // ========================================
+    // 왼쪽 엽서
+    // ========================================
+
+    .contact-postcard {
+        position: absolute;
+
+        left: 9.896%;
+        top: 20.404%;
+
+        width: 42.708%;
+        aspect-ratio: 820 / 580;
+
+        background: $color-background;
+        color: map.get($colors, 'ink/work');
+    }
+
+    // 엽서 중앙 세로 구분선
+    .contact-postcard::after {
+        content: '';
+
+        position: absolute;
+
+        left: 50%;
+        top: 5%;
+        bottom: 5%;
+
+        width: 1px;
+
+        background: map.get($colors, 'line/contact');
+
+        pointer-events: none;
+    }
+
+    // ========================================
+    // 우표
+    // ========================================
+
+    .contact-stamp {
+        position: absolute;
+
+        top: 5.8%;
+        right: 3.4%;
+
+        width: 9.81%;
+
+        transform: rotate(15deg);
+        opacity: 0.6;
+
+        pointer-events: none;
+    }
+
+    // ========================================
+    // 왼쪽 입력 영역
+    // ========================================
+
+    .postcard-form {
+        position: absolute;
+
+        left: 6.22%;
+        top: 6.207%;
+
+        width: 38.171%;
+    }
+
+    .postcard-heading {
+        h2 {
+            @include text-style('Portfolio/Contact/Mail');
+
+            font-size: 2.344cqw;
+            color: $color-black;
+        }
+
+        p {
+            @include text-style('Portfolio/Player/Album title');
+
+            font-size: 0.938cqw;
+            color: map.get($colors, 'accent/letter');
+
+            margin-top: 0.26cqw;
+        }
+    }
+
+    .contact-fields {
+        display: flex;
+        flex-direction: column;
+
+        gap: 1.77cqw;
+        margin-top: 2.344cqw;
+    }
+
+    // ========================================
+    // 공통 입력 필드
+    // ========================================
+
+    .contact-field {
+        display: flex;
+        flex-direction: column;
+
+        gap: 0.416cqw;
+
+        > span {
+            @include text-style('Portfolio/Player/Album title');
+
+            font-size: 0.938cqw;
+        }
+
+        input,
+        textarea {
+            display: block;
+
+            width: 100%;
+            min-width: 0;
+
+            border: none;
+            border-radius: 0;
+
+            background: transparent;
+
+            color: $color-text;
+
+            font-family: $font-orbit;
+            font-size: 0.781cqw;
+
+            outline: none;
+
+            &::placeholder {
+                color: map.get($colors, 'ink/placeholder');
+                opacity: 1;
+            }
+
+            &:focus-visible {
+                outline: 1px solid $color-archive;
+                outline-offset: 3px;
+            }
+        }
+
+        input {
+            height: 1.562cqw;
+
+            border-bottom: 1px solid
+                map.get($colors, 'line/contact');
+
+            &:focus {
+                border-color: $color-archive;
+            }
+        }
+
+        textarea {
+            --line-height: 1.771cqw;
+
+            height: calc(var(--line-height) * 5);
+            line-height: var(--line-height);
+
+            resize: none;
+
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent calc(var(--line-height) - 1px),
+                map.get($colors, 'line/contact')
+                    calc(var(--line-height) - 1px),
+                map.get($colors, 'line/contact')
+                    var(--line-height)
+            );
+        }
+    }
+
+    // ========================================
+    // 오른쪽 연락처 영역
+    // ========================================
+
+    .postcard-info {
+        position: absolute;
+
+        left: 54.146%;
+        top: 21.207%;
+
+        width: 40.24%;
+    }
+
+    .contact-greeting {
+        @include text-style('Portfolio/Contact/Label');
+
+        font-size: 0.625cqw;
+        color: $color-accent;
+
+        margin-bottom: 1.198cqw;
+    }
+
+    .contact-invitation h3 {
+        @include text-style('Portfolio/Contact/Invitation');
+
+        font-size: 1.667cqw;
+    }
+
+    .contact-description {
+        @include text-style('Portfolio/About/Trait description');
+
+        font-size: 0.729cqw;
+        line-height: 1.5;
+
+        word-break: keep-all;
+    }
+
+    // ========================================
+    // EMAIL / GITHUB
+    // ========================================
+
+    .contact-links {
+        display: flex;
+        flex-direction: column;
+
+        gap: 1.77cqw;
+
+        margin: 2.812cqw 0 0;
+
+        dt {
+            @include text-style('Portfolio/Contact/Label');
+
+            font-size: 0.625cqw;
+            color: map.get($colors, 'accent/letter');
+
+            margin-bottom: 0.156cqw;
+        }
+
+        dd {
+            margin: 0;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+
+            gap: 0.416cqw;
+
+            font-family: $font-default;
+            font-size: 0.938cqw;
+
+            color: inherit;
+
+            transition: color 0.25s ease;
+
+            img {
+                flex-shrink: 0;
+
+                width: 1.25cqw;
+                height: 1.25cqw;
+
+                transition: transform 0.25s ease;
+            }
+
+            &:hover {
+                color: $color-archive;
+
+                img {
+                    transform: translate(3px, -3px);
+                }
+            }
+        }
+    }
+
+    // ========================================
+    // SEND LETTER 버튼
+    // ========================================
+
+    .contact-send {
+        @include text-style('Portfolio/Main/Subtitle');
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 94.85%;
+        height: 2.656cqw;
+
+        margin: 2.6cqw auto 0;
+
+        background: $color-primary;
+        color: map.get($colors, 'ink/work');
+
+        border: 0;
+        border-radius: 0.52cqw;
+
+        font-size: 0.938cqw;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+
+        &:hover {
+            background: $color-archive;
+            color: $color-white;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 4px;
+        }
+    }
+
+    .contact-send-note {
+        margin-top: 0.416cqw;
+
+        font-family: $font-default;
+        font-size: 0.573cqw;
+
+        color: $color-muted;
+        text-align: center;
+    }
+
+    // ========================================
+    // 오른쪽 봉투
+    // ========================================
+
+    .contact-envelope {
+        position: absolute;
+
+        left: 56.198%;
+        top: 11.919%;
+
+        width: 33.854%;
+        aspect-ratio: 650 / 747;
+    }
+
+    .envelope-image {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+
+        pointer-events: none;
+    }
+
+    // ========================================
+    // 편지 위 텍스트
+    // ========================================
+
+    .envelope-letter {
+        position: absolute;
+
+        left: 19.7%;
+        top: 20.9%;
+
+        width: 60%;
+
+        transform: rotate(11.17deg);
+        transform-origin: top left;
+
+        color: map.get($colors, 'ink/work');
+    }
+
+    .letter-label {
+        @include text-style('Portfolio/Works/Keywords');
+
+        font-size: 0.573cqw;
+        color: map.get($colors, 'accent/letter');
+
+        margin-bottom: 0.416cqw;
+    }
+
+    .letter-title {
+        @include text-style('Portfolio/Contact/Closing');
+
+        font-size: 1.458cqw;
+        white-space: nowrap;
+    }
+
+    .letter-description {
+        @include text-style('orbit');
+
+        font-size: 0.833cqw;
+        line-height: 1.5;
+
+        margin-top: 1.25cqw;
+
+        p + p {
+            margin-top: 0.833cqw;
+        }
+    }
+
+    .letter-signature {
+        @include text-style('Portfolio/Player/Album title');
+
+        font-size: 0.938cqw;
+        margin-top: 1.25cqw;
+
+        span {
+            color: map.get($colors, 'accent/letter');
+        }
+    }
+
+    // ========================================
+    // TABLET / MOBILE
+    // ========================================
+
+    @media (max-width: 1279px) {
+        display: block;
+
+        padding: 60px $gutter-tablet;
+
+        .contact-stage {
+            max-width: 820px;
+            aspect-ratio: auto;
+
+            margin-inline: auto;
+        }
+
+        .contact-postcard {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+            aspect-ratio: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 60px;
+            padding: 40px;
+        }
+
+        .postcard-form,
+        .postcard-info {
+            position: relative;
+            inset: auto;
+            width: 100%;
+        }
+
+        .postcard-heading {
+            h2 {
+                font-size: 40px;
+            }
+
+            p {
+                font-size: 16px;
+                margin-top: 5px;
+            }
+        }
+
+        .contact-fields {
+            gap: 28px;
+            margin-top: 36px;
+        }
+
+        .contact-field {
+            gap: 8px;
+
+            > span {
+                font-size: 15px;
+            }
+
+            input,
+            textarea {
+                font-size: 14px;
+            }
+
+            input {
+                height: 34px;
+            }
+
+            textarea {
+                --line-height: 32px;
+            }
+        }
+
+        .postcard-info {
+            padding-top: 90px;
+        }
+
+        .contact-greeting {
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .contact-invitation h3 {
+            font-size: 27px;
+        }
+
+        .contact-description {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .contact-links {
+            gap: 24px;
+            margin-top: 36px;
+
+            dt {
+                font-size: 11px;
+            }
+
+            a {
+                font-size: 14px;
+                overflow-wrap: anywhere;
+                gap: 6px;
+
+                img {
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+        }
+
+        .contact-send {
+            width: 100%;
+            height: 48px;
+
+            margin-top: 30px;
+
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        .contact-send-note {
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .contact-envelope {
+            position: relative;
+            inset: auto;
+
+            width: 80%;
+            max-width: 650px;
+
+            margin: 50px auto 0;
+            container-type: inline-size;
+        }
+
+        .letter-label {
+            font-size: 1.69cqw;
+        }
+
+        .letter-title {
+            font-size: 4.308cqw;
+        }
+
+        .letter-description {
+            font-size: 2.462cqw;
+            margin-top: 3.69cqw;
+
+            p + p {
+                margin-top: 2.46cqw;
+            }
+        }
+
+        .letter-signature {
+            font-size: 2.769cqw;
+            margin-top: 3.69cqw;
+        }
+    }
+
+    @include mobile {
+        padding: 40px $gutter-mobile;
+
+        .contact-postcard {
+            grid-template-columns: 1fr;
+
+            gap: 32px;
+            padding: 28px 24px;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .contact-stamp {
+            width: 54px;
+            top: 24px;
+            right: 24px;
+        }
+
+        .postcard-heading h2 {
+            font-size: 36px;
+        }
+
+        .postcard-info {
+            padding-top: 28px;
+
+            border-top: 1px solid
+                map.get($colors, 'line/contact');
+        }
+
+        .contact-envelope {
+            width: 100%;
+            margin-top: 40px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact {
+        .contact-send,
+        .contact-links a,
+        .contact-links img {
+            transition: none;
+        }
+    }
+}

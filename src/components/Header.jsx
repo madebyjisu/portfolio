@@ -26,7 +26,7 @@ export default function Header() {
                 if (
                     section &&
                     section.getBoundingClientRect().top
-                        <= headerHeight + 80
+                    <= headerHeight + 80
                 ) {
                     current = id
                 }
@@ -80,9 +80,10 @@ export default function Header() {
     return (
         <header
             ref={headerRef}
-            className={`main-header ${
-                activeMenu === 'skill' ? 'sky' : 'cream'
-            }`}
+            className={`main-header ${['skill', 'contact'].includes(activeMenu)
+                    ? 'sky'
+                    : 'cream'
+                }`}
         >
             <div className="header-inner">
                 <a

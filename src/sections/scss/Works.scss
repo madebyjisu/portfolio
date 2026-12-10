@@ -1,0 +1,761 @@
+@use 'sass:map';
+@use '../../styles' as *;
+
+.works {
+    position: relative;
+    width: 100%;
+    min-height: calc(100svh - #{$header-height});
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: clip;
+    background: $color-background;
+
+    transition: background-color 0.5s ease;
+
+    &.sky {
+        background: $color-primary;
+    }
+
+    // ========================================
+    // 전체 디자인 영역
+    // ========================================
+
+    .works-stage {
+        position: relative;
+        width: 100%;
+
+        max-width: min(
+            #{$desktop-width},
+            calc((100svh - #{$header-height}) * 1920 / 990)
+        );
+
+        aspect-ratio: 1920 / 990;
+        container-type: inline-size;
+    }
+
+    // ========================================
+    // 배경 장식
+    // ========================================
+
+    .works-wave {
+        position: absolute;
+        left: -3.906%;
+        top: 5.253%;
+
+        width: 106.667%;
+        max-width: none;
+
+        opacity: 0.13;
+        pointer-events: none;
+    }
+
+    .works-archive,
+    .works-track-count {
+        position: absolute;
+
+        @include text-style('Portfolio/Works/Archive label');
+
+        font-size: 0.573cqw;
+        color: $color-archive;
+        writing-mode: vertical-rl;
+        white-space: nowrap;
+    }
+
+    .works-archive {
+        left: 3.23%;
+        top: 40%;
+        transform: rotate(180deg);
+    }
+
+    .works-track-count {
+        right: 2.6%;
+        top: 38%;
+    }
+
+    // ========================================
+    // LP 플레이어
+    // ========================================
+
+    .works-player {
+        position: absolute;
+
+        left: 10.365%;
+        top: 11.01%;
+
+        width: 39.531%;
+        aspect-ratio: 759 / 681;
+    }
+
+    .player-record {
+        position: absolute;
+
+        left: 25.692%;
+        top: 10.573%;
+
+        width: 74.308%;
+
+        pointer-events: none;
+
+        img {
+            width: 100%;
+            height: auto;
+
+            animation: works-record-spin 24s linear infinite;
+            animation-play-state: paused;
+
+            &.spinning {
+                animation-play-state: running;
+            }
+        }
+    }
+
+    .player-body {
+        position: relative;
+
+        width: 64.69%;
+        height: 100%;
+
+        background: $color-text;
+        color: $color-white;
+
+        border-radius: 1.354cqw;
+    }
+
+    // ========================================
+    // 앨범 커버
+    // ========================================
+
+    .player-cover {
+        position: absolute;
+
+        left: 7.332%;
+        top: 5.433%;
+
+        width: 85.132%;
+        aspect-ratio: 1;
+
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+    }
+
+    // ========================================
+    // 프로젝트 이름 및 아티스트
+    // ========================================
+
+    .player-title {
+        position: absolute;
+
+        top: 71.072%;
+        left: 0;
+
+        width: 100%;
+        text-align: center;
+
+        h3 {
+            @include text-style('Portfolio/Player/Album title');
+            font-size: 0.938cqw;
+        }
+
+        p {
+            @include text-style('Portfolio/Player/Artist');
+            font-size: 0.677cqw;
+            margin-top: 0.26cqw;
+        }
+    }
+
+    // ========================================
+    // 재생 진행바
+    // ========================================
+
+    .player-progress {
+        position: absolute;
+
+        top: 79.5%;
+        left: 7.739%;
+        width: 84.52%;
+
+        input {
+            display: block;
+
+            width: 100%;
+            height: 0.13cqw;
+
+            margin: 0.4cqw 0;
+
+            appearance: none;
+            border-radius: 100px;
+
+            background: linear-gradient(
+                to right,
+                $color-white 0%,
+                $color-white var(--progress),
+                #686868 var(--progress),
+                #686868 100%
+            );
+
+            cursor: pointer;
+
+            &::-webkit-slider-thumb {
+                appearance: none;
+
+                width: 0.573cqw;
+                height: 0.573cqw;
+
+                border-radius: 50%;
+                border: none;
+
+                background: $color-white;
+            }
+
+            &::-moz-range-thumb {
+                width: 0.573cqw;
+                height: 0.573cqw;
+
+                border-radius: 50%;
+                border: none;
+
+                background: $color-white;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $color-accent;
+                outline-offset: 6px;
+            }
+        }
+    }
+
+    .player-time {
+        display: flex;
+        justify-content: space-between;
+
+        margin-top: 0.42cqw;
+
+        font-family: $font-default;
+        font-size: 0.625cqw;
+
+        font-variant-numeric: tabular-nums;
+
+        color: map.get($colors, 'ink/player-time');
+    }
+
+    // ========================================
+    // 플레이어 버튼
+    // ========================================
+
+    .player-controls {
+        position: absolute;
+
+        left: 0;
+        bottom: 5.727%;
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 1.042cqw;
+    }
+
+    .player-button {
+        width: 2.604cqw;
+        height: 2.604cqw;
+
+        padding: 0;
+        border: none;
+        background: transparent;
+
+        display: grid;
+        place-items: center;
+
+        cursor: pointer;
+
+        transition:
+            opacity 0.2s ease,
+            transform 0.2s ease;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        &:hover {
+            transform: scale(1.1);
+        }
+
+        &.active {
+            opacity: 0.65;
+            transform: scale(0.92);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 4px;
+        }
+    }
+
+    // 일시정지 상태에서 표시되는 재생 버튼
+    .player-play-symbol {
+        width: 90%;
+        aspect-ratio: 1;
+
+        border: 0.2cqw solid $color-white;
+        border-radius: 50%;
+
+        display: grid;
+        place-items: center;
+
+        &::after {
+            content: '';
+
+            width: 35%;
+            height: 45%;
+
+            margin-left: 8%;
+
+            background: $color-white;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+    }
+
+    // ========================================
+    // 재생 목록 팝업
+    // ========================================
+
+    .player-queue {
+        position: absolute;
+
+        left: 7.3%;
+        right: 7.3%;
+        bottom: 15%;
+
+        padding: 1.25cqw;
+
+        background: rgba(30, 30, 30, 0.97);
+        border: 1px solid #686868;
+        border-radius: 0.625cqw;
+
+        z-index: 10;
+
+        h3 {
+            font-family: $font-oswald;
+            font-size: 1.146cqw;
+
+            color: $color-accent;
+            margin-bottom: 0.8cqw;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+
+            gap: 0.625cqw;
+            width: 100%;
+            padding: 0.73cqw 0;
+
+            color: $color-white;
+            background: transparent;
+
+            border: 0;
+            border-bottom: 1px solid #565656;
+
+            cursor: pointer;
+
+            font-size: 0.833cqw;
+            text-align: left;
+
+            span:last-child {
+                margin-left: auto;
+            }
+
+            &:hover,
+            &.active {
+                color: $color-accent;
+            }
+        }
+    }
+
+    // ========================================
+    // 오른쪽 프로젝트 정보
+    // ========================================
+
+    .project-info {
+        position: absolute;
+
+        left: 55.781%;
+        top: 12.121%;
+
+        width: 36.458%;
+    }
+
+    .project-discipline {
+        @include text-style('Portfolio/Main/Subtitle');
+
+        font-size: 0.938cqw;
+        color: $color-accent;
+    }
+
+    .project-title {
+        @include text-style('Portfolio/Works/Project title');
+
+        font-size: 2.344cqw;
+        color: $color-black;
+
+        margin-top: 0.833cqw;
+    }
+
+    .project-track {
+        @include text-style('Portfolio/Works/Track');
+
+        font-size: 0.833cqw;
+        margin-top: 0.313cqw;
+
+        color: map.get($colors, 'ink/work');
+    }
+
+    .project-description {
+        display: flex;
+        flex-direction: column;
+
+        gap: 1.15cqw;
+        margin-top: 2.24cqw;
+
+        font-family: $font-default;
+        font-size: 1.042cqw;
+        line-height: 1.25;
+
+        color: map.get($colors, 'ink/work');
+
+        white-space: pre-line;
+        word-break: keep-all;
+    }
+
+    .project-keywords {
+        @include text-style('Portfolio/Works/Keywords');
+
+        font-size: 0.573cqw;
+        margin-top: 0.573cqw;
+
+        color: map.get($colors, 'ink/work-keyword');
+    }
+
+    // ========================================
+    // 프로젝트 메타데이터
+    // ========================================
+
+    .project-metadata {
+        display: flex;
+        flex-direction: column;
+
+        gap: 0.313cqw;
+        margin: 1.719cqw 0 0;
+
+        font-family: $font-default;
+        font-size: 0.781cqw;
+
+        color: $color-muted;
+
+        > div {
+            display: grid;
+            grid-template-columns: 7.135cqw 1fr;
+            align-items: baseline;
+        }
+
+        dt {
+            font-weight: 300;
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 500;
+        }
+    }
+
+    // ========================================
+    // 프로젝트 이동 링크
+    // ========================================
+
+    .project-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: 1.719cqw;
+        margin-top: 1.875cqw;
+    }
+
+    .project-link {
+        display: inline-flex;
+        align-items: center;
+
+        gap: 0.26cqw;
+
+        font-family: $font-mona12;
+        font-size: 1.042cqw;
+
+        text-decoration: none;
+        white-space: nowrap;
+
+        color: map.get($colors, 'ink/work');
+
+        transition: color 0.25s ease;
+
+        img {
+            width: 1.25cqw;
+            height: 1.25cqw;
+
+            transition: transform 0.25s ease;
+        }
+
+        &.primary {
+            font-size: 1.302cqw;
+        }
+
+        &:not(.disabled):hover {
+            color: $color-accent;
+
+            img {
+                transform: translate(3px, -3px);
+            }
+        }
+
+        &.disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    // ========================================
+    // TABLET / MOBILE
+    // ========================================
+
+    @media (max-width: 1279px) {
+        display: block;
+        padding: 60px $gutter-tablet;
+
+        .works-stage {
+            max-width: 720px;
+            aspect-ratio: auto;
+            margin-inline: auto;
+        }
+
+        .works-wave {
+            top: 0;
+        }
+
+        .works-archive,
+        .works-track-count {
+            display: none;
+        }
+
+        .works-player {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+            max-width: 500px;
+
+            margin: 0 auto;
+            container-type: inline-size;
+        }
+
+        .player-body {
+            border-radius: 3.425cqw;
+        }
+
+        .player-title {
+            h3 {
+                font-size: 2.5cqw;
+            }
+
+            p {
+                font-size: 1.9cqw;
+            }
+        }
+
+        .player-progress input {
+            height: 2px;
+
+            &::-webkit-slider-thumb {
+                width: 9px;
+                height: 9px;
+            }
+
+            &::-moz-range-thumb {
+                width: 9px;
+                height: 9px;
+            }
+        }
+
+        .player-time {
+            font-size: 1.8cqw;
+            margin-top: 6px;
+        }
+
+        .player-controls {
+            gap: 2.635cqw;
+        }
+
+        .player-button {
+            width: 6.588cqw;
+            height: 6.588cqw;
+        }
+
+        .player-play-symbol {
+            border-width: 2px;
+        }
+
+        .player-queue {
+            padding: 12px;
+
+            h3 {
+                font-size: 18px;
+            }
+
+            button {
+                padding: 10px 0;
+                font-size: 12px;
+            }
+        }
+
+        .project-info {
+            position: relative;
+            inset: auto;
+
+            width: 100%;
+            margin-top: 48px;
+        }
+
+        .project-discipline {
+            font-size: 13px;
+        }
+
+        .project-title {
+            font-size: 36px;
+            margin-top: 14px;
+        }
+
+        .project-track {
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        .project-description {
+            font-size: 16px;
+            line-height: 1.65;
+
+            margin-top: 28px;
+            gap: 18px;
+
+            white-space: normal;
+        }
+
+        .project-keywords {
+            font-size: 11px;
+            margin-top: 16px;
+        }
+
+        .project-metadata {
+            font-size: 13px;
+            gap: 8px;
+            margin-top: 28px;
+
+            > div {
+                grid-template-columns: 105px 1fr;
+            }
+        }
+
+        .project-links {
+            flex-wrap: wrap;
+            justify-content: flex-start;
+
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .project-link {
+            font-size: 16px;
+
+            img {
+                width: 18px;
+                height: 18px;
+            }
+
+            &.primary {
+                font-size: 18px;
+            }
+        }
+    }
+
+    @include mobile {
+        padding: 40px $gutter-mobile;
+
+        .project-info {
+            margin-top: 32px;
+        }
+
+        .project-title {
+            font-size: 30px;
+        }
+
+        .project-description {
+            font-size: 14px;
+        }
+
+        .project-links {
+            gap: 14px;
+        }
+
+        .project-link {
+            font-size: 13px;
+
+            &.primary {
+                font-size: 15px;
+            }
+        }
+    }
+}
+
+// LP판 천천히 회전
+@keyframes works-record-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// 모션 감소 설정
+@media (prefers-reduced-motion: reduce) {
+    .works {
+        transition: none;
+
+        .player-record img {
+            animation: none;
+        }
+
+        .player-button,
+        .project-link,
+        .project-link img {
+            transition: none;
+        }
+    }
+}

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '../hooks/gsap.js'
+import { gsap, useGSAP } from '../hooks/gsap.js'
 import { icons } from '../data/icons.js'
 import './scss/Skill.scss'
 
@@ -114,7 +114,10 @@ export default function Skill() {
                         ease: 'none',
 
                         scrollTrigger: {
+                            id: 'skill-cards',
+
                             trigger: section,
+
                             start: () => {
                                 const header =
                                     document.querySelector('.main-header')
@@ -124,20 +127,8 @@ export default function Skill() {
 
                             end: 'bottom bottom',
 
-                            scrub: 0.4,
+                            scrub: 0.2,
                             invalidateOnRefresh: true,
-
-                            // 카드 중앙에서 자연스럽게 멈춤
-                            snap: {
-                                snapTo: [0, 0.5, 1],
-                                duration: {
-                                    min: 0.2,
-                                    max: 0.6,
-                                },
-                                delay: 0.1,
-                                ease: 'power2.inOut',
-                                inertia: false,
-                            },
                         },
                     }
                 )
@@ -236,18 +227,25 @@ export default function Skill() {
                             ref={trackRef}
                             className="skill-card-track"
                         >
-                            {/* 상단에 살짝 보이는 카드 */}
+                            {/* 상단에 보이는 마지막 카드 */}
                             <SkillCard
                                 skill={skills[2]}
                                 duplicate
                             />
 
+                            {/* 실제 기술 카드 3개 */}
                             {skills.map((skill) => (
                                 <SkillCard
                                     key={skill.id}
                                     skill={skill}
                                 />
                             ))}
+
+                            {/* 하단에 보이는 첫 번째 카드 */}
+                            <SkillCard
+                                skill={skills[0]}
+                                duplicate
+                            />
                         </div>
                     </div>
 

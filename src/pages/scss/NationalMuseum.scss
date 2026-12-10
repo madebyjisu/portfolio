@@ -1,0 +1,46 @@
+@use '../../styles' as *;
+
+// 국립중앙박물관 상세 페이지에만 적용
+.project-detail-page[data-project='national-museum'] {
+    .detail-cover-title h1 {
+        @include text-style('Portfolio/Detail/Display long title');
+        font-size: clamp(30px, 4.6vw, 62px);
+        overflow-wrap: anywhere;
+    }
+
+    .detail-feature-media.museum-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 16px;
+
+        .detail-image figcaption {
+            order: -1;
+        }
+
+        .detail-image:last-child::after {
+            content: 'UI PUBLISHING ONLY';
+            @include text-style('Portfolio/Detail/Caption');
+            color: $color-muted;
+            text-align: center;
+        }
+    }
+
+    @include mobile {
+        .detail-feature-media.museum-pair {
+            gap: 10px;
+
+            .detail-image:last-child::after {
+                font-size: 10px;
+            }
+        }
+    }
+}
+
+.project-detail-page .detail-end-of-playlist {
+    @include text-style('raleway');
+    color: inherit;
+
+    @include mobile {
+        font-size: 13px;
+    }
+}
