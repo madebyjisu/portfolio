@@ -78,10 +78,9 @@ export default function useChapterScroll() {
                 }
             }
             addSection('about')
-            const skill = ScrollTrigger.getById('skill-cards')
-            if (skill && Number.isFinite(skill.start) && Number.isFinite(skill.end)) {
-                list.push(clamp(skill.start), clamp((skill.start + skill.end) / 2), clamp(skill.end))
-            } else addSection('skill')
+            // SKILL_AUTOPLAY_V1: exactly one SKILL chapter stop.
+            const skillY = sectionY('skill')
+            if (Number.isFinite(skillY)) list.push(skillY)
             addSection('works')
             addSection('contact')
             return [...new Set(list)].sort((a, b) => a - b)
@@ -97,7 +96,9 @@ export default function useChapterScroll() {
             const end = clamp(target)
             if (Math.abs(end - start) <= 1) return
             const indexY = getIndexY(intro)
-            const duration = Math.min(start, end) < indexY - tolerance ? 720 : 500
+            // INTRO → INDEX only: give the LP transition more time to breathe.
+            const isIntroToIndex = start < indexY - tolerance && Math.abs(end - indexY) <= tolerance
+            const duration = isIntroToIndex ? 2000 : (Math.min(start, end) < indexY - tolerance ? 720 : 500)
             const startedAt = performance.now()
             moving = true
             const tick = now => {

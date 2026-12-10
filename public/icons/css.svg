@@ -1,7 +1,5 @@
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Uploaded to: SVG Repo, www.svgrepo.com, Transformed by: SVG Repo Mixer Tools -->
-<svg width="800px" height="800px" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="SVGRepo_bgCarrier" stroke-width="0"/>
-<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="SVGRepo_iconCarrier"> <path d="M6 28L4 3H28L26 28L16 31L6 28Z" fill="#1172B8"/> <path d="M26 5H16V29.5L24 27L26 5Z" fill="#33AADD"/> <path d="M19.5 17.5H9.5L9 14L17 11.5H9L8.5 8.5H24L23.5 12L17 14.5H23L22 24L16 26L10 24L9.5 19H12.5L13 21.5L16 22.5L19 21.5L19.5 17.5Z" fill="white"/> </g>
-</svg>
+<svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.125 61.25L8.75 6.5625H61.25L56.875 61.25L35 67.8125L13.125 61.25Z" fill="white"/>
+<path d="M56.875 10.9375H35V64.5312L52.5 59.0625L56.875 10.9375Z" fill="white"/>
+<path d="M42.6562 38.2812H20.7812L19.6875 30.625L37.1875 25.1562H19.6875L18.5938 18.5938H52.5L51.4062 26.25L37.1875 31.7188H50.3125L48.125 52.5L35 56.875L21.875 52.5L20.7812 41.5625H27.3438L28.4375 47.0312L35 49.2188L41.5625 47.0312L42.6562 38.2812Z" fill="#303030"/>
+</svg>

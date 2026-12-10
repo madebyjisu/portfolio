@@ -27,7 +27,7 @@
 
     .detail-label {
         @include text-style('raleway');
-        color: $color-accent;
+        color: $color-accent-text;
     }
 
     // ========================================
@@ -47,7 +47,7 @@
         transition: color 0.25s ease;
 
         &:hover {
-            color: $color-accent;
+            color: $color-accent-text;
         }
     }
 
@@ -228,7 +228,7 @@
 
             &:hover,
             &.active {
-                color: $color-accent;
+                color: $color-accent-text;
             }
         }
     }

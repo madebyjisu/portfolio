@@ -408,7 +408,7 @@
         @include text-style('Portfolio/Main/Subtitle');
 
         font-size: 0.938cqw;
-        color: $color-accent;
+        color: $color-accent-text;
     }
 
     .project-title {
@@ -528,7 +528,7 @@
         }
 
         &:not(.disabled):hover {
-            color: $color-accent;
+            color: $color-accent-text;
 
             img {
                 transform: translate(3px, -3px);

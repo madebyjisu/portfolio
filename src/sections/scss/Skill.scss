@@ -8,15 +8,16 @@
     background: $color-primary;
 
     // 카드 3개를 감상할 수 있는 스크롤 공간
-    min-height: calc(300svh - #{$header-height});
+    // SKILL_AUTOPLAY_V1: one viewport, independent of the number of cards.
+    min-height: calc(100svh - #{$header-height});
 
     // ========================================
     // 고정된 화면 영역
     // ========================================
 
     .skill-viewport {
-        position: sticky;
-        top: $header-height;
+        position: relative;
+        top: auto;
 
         width: 100%;
         height: calc(100svh - #{$header-height});

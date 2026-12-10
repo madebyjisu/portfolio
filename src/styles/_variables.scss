@@ -3,7 +3,8 @@
 // Local color variables from Figma: Portfolio · UI / Default.
 $colors: (
   'accent/archive': #6498A3,
-  'accent/coral': #FF654F,
+  'accent/coral': #A94030,
+  'accent/coral-text': #A94030,
   'accent/indigo': #292DAB,
   'accent/letter': #548792,
   'accent/role': #A8DCE7,
@@ -27,19 +28,20 @@ $colors: (
   'line/divider': #CDCDCA,
   'line/media': #C9C8C0,
   'line/skill-card': rgba(#292DAB, 0.45),
-  'line/timeline': rgba(#FF654F, 0.6),
+  'line/timeline': rgba(#A94030, 0.6),
   'surface/cream': #FFFDF5,
-  'surface/header-sky': rgba(#D4E7EB, 0.8),
+  'surface/header-sky': rgba(#CDDDE6, 0.8),
   'surface/header-white': rgba(#FFFFFF, 0.25),
   'surface/media': #E7E6DF,
   'surface/photo-placeholder': #D9D9D9,
-  'surface/sky': #D4E7EB,
+  'surface/sky': #CDDDE6,
 );
 
 $color-primary: map.get($colors, 'surface/sky');
 $color-background: map.get($colors, 'surface/cream');
 $color-text: map.get($colors, 'ink/primary');
 $color-accent: map.get($colors, 'accent/coral');
+$color-accent-text: map.get($colors, 'accent/coral-text');
 $color-muted: map.get($colors, 'ink/secondary');
 
 $color-media: map.get($colors, 'surface/media');

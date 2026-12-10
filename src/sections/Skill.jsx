@@ -84,84 +84,111 @@ function SkillCard({ skill, duplicate = false }) {
 export default function Skill() {
     const sectionRef = useRef(null)
     const trackRef = useRef(null)
-    const triggerRef = useRef(null)
-
+    // SKILL_AUTOPLAY_V1: the card track and the page scroll are independent.
     useGSAP(() => {
         const section = sectionRef.current
         const track = trackRef.current
+        if (!section || !track) return
 
         const mm = gsap.matchMedia(section)
+        mm.add('(min-width: 1280px) and (prefers-reduced-motion: no-preference)', () => {
+            const cards = Array.from(track.querySelectorAll('.skill-card'))
+            const count = skills.length
+            const interval = 2300 // milliseconds between slide starts
+            const transition = 0.75 // seconds
+            let active = 0
+            let visible = false
+            let hovered = false
+            let focused = false
+            let timer = null
+            let tween = null
+            let disposed = false
 
-        mm.add(
-            '(min-width: 1280px) and (prefers-reduced-motion: no-preference)',
-            () => {
-                const cards = track.querySelectorAll(
-                    '.skill-card:not(.duplicate)'
-                )
-
-                // 첫 번째 카드와 마지막 카드 사이 거리
-                const getDistance = () => {
-                    return (
-                        cards[cards.length - 1].offsetTop -
-                        cards[0].offsetTop
-                    )
-                }
-
-                const animation = gsap.fromTo(
-                    track,
-                    { y: 0 },
-                    {
-                        y: () => -getDistance(),
-                        ease: 'none',
-
-                        scrollTrigger: {
-                            id: 'skill-cards',
-
-                            trigger: section,
-
-                            start: () => {
-                                const header =
-                                    document.querySelector('.main-header')
-
-                                return `top ${header?.offsetHeight || 90}px`
-                            },
-
-                            end: 'bottom bottom',
-
-                            scrub: 0.2,
-                            invalidateOnRefresh: true,
-                        },
-                    }
-                )
-
-                triggerRef.current = animation.scrollTrigger
-
-                return () => {
-                    triggerRef.current = null
-                }
+            // [last clone, ...real cards, first clone, second clone]
+            const position = index => -(cards[index + 1].offsetTop - cards[1].offsetTop)
+            const canPlay = () => !disposed && visible && !hovered && !focused && !document.hidden
+            const clearTimer = () => {
+                if (timer !== null) window.clearTimeout(timer)
+                timer = null
             }
-        )
+            const snap = () => {
+                tween?.kill()
+                tween = null
+                active %= count
+                gsap.set(track, { y: position(active) })
+            }
+            const schedule = () => {
+                clearTimer()
+                if (canPlay()) timer = window.setTimeout(advance, interval)
+            }
+            function advance() {
+                timer = null
+                if (!canPlay()) return
+                active += 1
+                tween = gsap.to(track, {
+                    y: position(active),
+                    duration: transition,
+                    ease: 'power2.inOut',
+                    overwrite: 'auto',
+                    onComplete: () => {
+                        tween = null
+                        // The clones show exactly the same neighbors as the real first card.
+                        if (active === count) {
+                            active = 0
+                            gsap.set(track, { y: position(0) })
+                        }
+                    },
+                })
+                schedule()
+            }
+            const sync = () => {
+                clearTimer()
+                if (!canPlay()) {
+                    if (tween) snap()
+                } else schedule()
+            }
+            const observer = new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting && entry.intersectionRatio >= 0.45
+                sync()
+            }, { threshold: [0, 0.45] })
+            const resize = new ResizeObserver(() => {
+                snap()
+                sync()
+            })
+            const enter = () => { hovered = true; sync() }
+            const leave = () => { hovered = false; sync() }
+            const focus = () => { focused = true; sync() }
+            const blur = () => { focused = false; sync() }
+            const onVisibility = () => sync()
 
+            snap()
+            observer.observe(section)
+            resize.observe(track)
+            track.addEventListener('pointerenter', enter)
+            track.addEventListener('pointerleave', leave)
+            track.addEventListener('focusin', focus)
+            track.addEventListener('focusout', blur)
+            document.addEventListener('visibilitychange', onVisibility)
+
+            return () => {
+                disposed = true
+                clearTimer()
+                tween?.kill()
+                observer.disconnect()
+                resize.disconnect()
+                track.removeEventListener('pointerenter', enter)
+                track.removeEventListener('pointerleave', leave)
+                track.removeEventListener('focusin', focus)
+                track.removeEventListener('focusout', blur)
+                document.removeEventListener('visibilitychange', onVisibility)
+                gsap.set(track, { clearProps: 'transform' })
+            }
+        })
         return () => mm.revert()
-
     }, { scope: sectionRef })
 
-    // ========================================
-    // SCROLL DOWN 버튼
-    // ========================================
-
-    const moveNextCard = () => {
-        const trigger = triggerRef.current
-        if (!trigger) return
-        const current = trigger.progress
-        if (current >= 0.99) {
-            scrollToChapter('works')
-            return
-        }
-        const next = current < 0.49 ? 0.5 : 1
-        const target = trigger.start + (trigger.end - trigger.start) * next
-        scrollToChapter(target)
-    }
+    // The button now goes directly to the next chapter.
+    const moveNextCard = () => scrollToChapter('works')
 
     return (
         <section
@@ -210,6 +237,8 @@ export default function Skill() {
                         <div
                             ref={trackRef}
                             className="skill-card-track"
+                            tabIndex={0}
+                            aria-label="기술 카드 목록 (포커스 시 자동 이동 일시정지)"
                         >
                             {/* 상단에 보이는 마지막 카드 */}
                             <SkillCard
@@ -225,9 +254,13 @@ export default function Skill() {
                                 />
                             ))}
 
-                            {/* 하단에 보이는 첫 번째 카드 */}
+                            {/* Loop clones: the next card is also visible at the wrap. */}
                             <SkillCard
                                 skill={skills[0]}
+                                duplicate
+                            />
+                            <SkillCard
+                                skill={skills[1]}
                                 duplicate
                             />
                         </div>

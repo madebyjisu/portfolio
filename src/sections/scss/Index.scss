@@ -65,7 +65,7 @@
         width: 52.71%;
         aspect-ratio: 1;
 
-        transform: rotate(var(--orbit-angle, -38.6deg));
+        transform: rotate(var(--orbit-angle, -90deg));
         transform-origin: center;
         pointer-events: none;
         will-change: transform;
@@ -224,7 +224,7 @@
             transform: translateX(8px);
 
             .track-title {
-                color: $color-accent;
+                color: $color-accent-text;
             }
         }
 
