@@ -1,3 +1,4 @@
+// WORKS_INTRO_COMPACT_V1: concise project concepts and descriptions.
 export const projects = [
     {
         slug: 'smallstuff',
@@ -10,14 +11,9 @@ export const projects = [
         discipline: 'Personal Project / UI·UX Design / Frontend Development / 2026',
         cover: '/images/works/smallstuff-cover.png',
         record: '/images/common/lp.png',
-        description: [
-            '반려동물 라이프스타일 브랜드 스몰스터프의\n상품 탐색 및 구매 경험을 개선한 리디자인 프로젝트입니다.',
-
-            '기존 브랜드의 디자인 아이덴티티를 유지하면서\n반려견의 신체 치수를 기반으로 한 맞춤 상품 비교와\n추천 기능을 설계하고 구현했습니다.',
-
-            '회원 인증, 상품 탐색, 주문 및 결제, AI 쇼핑 상담까지\n쇼핑몰의 전반적인 서비스 흐름을 구현했으며,\n반응형 웹을 적용하여 다양한 디바이스에서도\n편리하게 이용할 수 있도록 제작했습니다.',
-        ],
-        keywords: 'PERSONALIZED SHOPPING / E-COMMERCE / RESPONSIVE WEB',
+        concept: "반려견의 신체 치수를 기반으로 한 맞춤형 쇼핑 경험 개선",
+        description: ["기존 브랜드의 디자인 아이덴티티를 유지하면서 맞춤 상품 비교 및 추천 기능을 구현하고, 상품 탐색부터 구매까지의 과정을 개선했습니다."],
+        keywords: "PERSONALIZED SHOPPING / SIZE COMPARISON / E-COMMERCE",
         type: 'PERSONAL PROJECT',
         role: 'PLANNING · DESIGN · FRONTEND',
         contribution: '100%',
@@ -38,14 +34,9 @@ export const projects = [
         discipline: 'Team Project / UI·UX Design / Frontend Development / 2026',
         cover: '/images/works/coupang-cover.png',
         record: '/images/common/lp.png',
-        description: [
-            '쿠팡플레이의 콘텐츠 탐색 과정과\n사용자 간 소통 경험을 개선한 OTT 리디자인 프로젝트입니다.',
-
-            '기존 서비스의 복잡한 콘텐츠 탐색 구조와\n이용 조건의 구분, 계정 기능의 접근성을 분석하고\n사용자 중심의 인터페이스로 새롭게 설계했습니다.',
-
-            '콘텐츠별 탐색 구조를 개선하고,\n시청 중 댓글과 공감 기능을 추가하여\n콘텐츠를 함께 즐기고 소통할 수 있는\nOTT 경험을 제공하고자 했습니다.',
-        ],
-        keywords: 'CONTENT DISCOVERY / USER INTERACTION / OTT EXPERIENCE',
+        concept: "콘텐츠 탐색의 편의성과 사용자 간 소통을 고려한 OTT 리디자인",
+        description: ["콘텐츠별 탐색 구조와 계정 기능의 접근성을 개선하고, 시청 중 댓글과 공감 기능을 통해 이용자 간 소통이 가능하도록 설계했습니다."],
+        keywords: "CONTENT DISCOVERY / SOCIAL VIEWING / OTT EXPERIENCE",
         type: 'TEAM PROJECT (6 MEMBERS)',
         role: 'UI/UX DESIGN · FRONTEND',
         contribution: '25%',
@@ -66,14 +57,9 @@ export const projects = [
         discipline: 'Team Project / UI·UX Design / Web Publishing / 2026',
         cover: '/images/works/museum-cover.png',
         record: '/images/common/lp.png',
-        description: [
-            '국립중앙박물관 웹사이트의 정보 구조와\n사용자 경험을 개선한 리디자인 프로젝트입니다.',
-
-            '기존 웹사이트의 정보 탐색 과정과 시각적 구성을 분석하고,\n콘텐츠의 가독성과 정보 접근성을 높이기 위해\n레이아웃과 인터페이스를 새롭게 설계했습니다.',
-
-            '메인 페이지부터 관람안내, 로그인, 온라인 전시관까지\n일관된 디자인 시스템과 반응형 웹을 적용하여\n누구나 쉽고 편리하게 이용할 수 있는\n디지털 관람 경험을 제공하고자 했습니다.',
-        ],
-        keywords: 'INFORMATION ARCHITECTURE / USABILITY / RESPONSIVE WEB',
+        concept: "정보 접근성과 관람 편의성을 높이기 위한 웹사이트 리디자인",
+        description: ["기존 웹사이트의 정보 구조와 레이아웃을 개선하고, 일관된 디자인과 반응형 웹을 적용하여 필요한 정보를 쉽게 찾을 수 있도록 구현했습니다."],
+        keywords: "INFORMATION ARCHITECTURE / USABILITY / WEB PUBLISHING",
         type: 'TEAM PROJECT (5 MEMBERS)',
         role: 'UI/UX DESIGN · PUBLISHING',
         contribution: '20%',

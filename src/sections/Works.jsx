@@ -452,15 +452,16 @@ export default function Works() {
                         TRACK {project.number} · {project.track}
                     </p>
 
-                    <div className="project-description">
-                        {project.description.map((text) => (
-                            <p key={text}>{text}</p>
-                        ))}
+                    {/* WORKS_INTRO_COMPACT_V1 */}
+                    <div className="project-summary">
+                        <p className="project-concept">{project.concept}</p>
+                        <div className="project-description">
+                            {project.description.map((text) => (
+                                <p key={text}>{text}</p>
+                            ))}
+                        </div>
+                        <p className="project-keywords">{project.keywords}</p>
                     </div>
-
-                    <p className="project-keywords">
-                        {project.keywords}
-                    </p>
 
                     <dl className="project-metadata">
                         {metadata.map(([label, value]) => (

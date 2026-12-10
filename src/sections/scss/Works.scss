@@ -759,3 +759,61 @@
         }
     }
 }
+
+// WORKS_INTRO_COMPACT_V1: editorial hierarchy without changing the LP player.
+.works {
+    .project-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 0.78cqw;
+        margin-top: 1.875cqw;
+    }
+
+    .project-concept {
+        margin: 0;
+        font-family: $font-default;
+        font-size: 1.25cqw;
+        font-weight: 600;
+        line-height: 1.5;
+        color: $color-text;
+        word-break: keep-all;
+    }
+
+    .project-summary .project-description {
+        margin: 0;
+        line-height: 1.65;
+        white-space: normal;
+
+        p { margin: 0; }
+    }
+
+    .project-summary .project-keywords {
+        margin: 0.26cqw 0 0;
+        font-size: 0.65cqw;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .project-metadata {
+        margin-top: 1.56cqw;
+        padding-top: 1.3cqw;
+        border-top: 1px solid $color-border;
+        gap: 0.52cqw;
+        line-height: 1.5;
+
+        dd { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 1279px) {
+        .project-summary { margin-top: 28px; gap: 12px; }
+        .project-concept { font-size: 20px; }
+        .project-summary .project-keywords { font-size: 12px; margin-top: 4px; }
+        .project-metadata { margin-top: 24px; padding-top: 20px; gap: 8px; }
+    }
+
+    @include mobile {
+        .project-summary { margin-top: 24px; gap: 10px; }
+        .project-concept { font-size: 17px; }
+        .project-summary .project-keywords { font-size: 11px; }
+    }
+}

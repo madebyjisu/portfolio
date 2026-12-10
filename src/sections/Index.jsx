@@ -85,7 +85,7 @@ export default function Index() {
             const progress = (elapsedMsRef.current * 10 / durationMs) % 1
             orbitRef.current?.style.setProperty(
                 '--orbit-angle',
-                '-90deg'
+                `${-90 + progress * 360}deg`
             )
             if (seconds !== lastSecond) {
                 setElapsedSeconds(seconds)
@@ -140,7 +140,7 @@ export default function Index() {
 
         orbitRef.current?.style.setProperty(
             '--orbit-angle',
-            '-38.6deg'
+            '-90deg'
         )
     }
 
