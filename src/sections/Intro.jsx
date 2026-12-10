@@ -7,6 +7,13 @@ import './scss/Intro.scss'
 const baseWidth = 1920
 const baseHeight = 1080
 
+const sleeveMenu = [
+  ['01. ABOUT ME', 'Behind the Design'],
+  ['02. SKILL', 'My Creative Toolkit'],
+  ['03. WORKS', 'Selected Projects'],
+  ['04. CONTACT', "Let's Connect"],
+]
+
 export default function Intro({ skipEntrance = false }) {
   const introRef = useRef(null)
   const stageRef = useRef(null)
@@ -106,56 +113,28 @@ export default function Intro({ skipEntrance = false }) {
         // 3. 스크롤 애니메이션
         // ========================================
 
+        // INTRO_SCROLL_V5: the scroll timeline is created only once.
+        let scrollStarted = false
         context.add('startScrollTimeline', () => {
+          if (scrollStarted) return
+          scrollStarted = true
           const scrollTl = gsap.timeline({
             scrollTrigger: {
+              id: 'portfolio-intro',
               trigger: sequence,
               start: 'top top',
               refreshPriority: 10,
 
               // 화면 높이에 따른 스크롤 구간
-              end: () => `+=${sequence.clientHeight * 2.4}`,
+              end: () => `+=${sequence.clientHeight * 1.25}`,
 
               // 스크롤 반응 속도
-              scrub: 0.25,
+              scrub: true,
 
               pin: true,
               anticipatePin: 1,
               invalidateOnRefresh: true,
 
-              // 챕터 단위 스크롤 효과
-              snap: {
-                snapTo: (progress, self) => {
-                  // Desktop chapter hook controls the target; no competing snap.
-                  if (window.matchMedia('(min-width: 1280px)').matches) return progress
-
-                  const indexReady =
-                    scrollTl.labels.indexReady /
-                    scrollTl.duration()
-
-                  // INDEX 완성 이후에는 별도로 스냅하지 않음
-                  if (progress >= indexReady - 0.002) {
-                    return progress
-                  }
-
-                  if (progress <= 0.002) {
-                    return 0
-                  }
-
-                  return self.direction > 0
-                    ? indexReady
-                    : 0
-                },
-
-                duration: {
-                  min: 0.4,
-                  max: 0.7,
-                },
-
-                delay: 0.8,
-                ease: 'power2.inOut',
-                inertia: false,
-              },
             },
           })
 
@@ -206,7 +185,7 @@ export default function Intro({ skipEntrance = false }) {
 
           // 8. INDEX 화면 유지 구간
           scrollTl.to({}, {
-            duration: 0.85,
+            duration: 0.08,
           })
 
           ScrollTrigger.sort()
@@ -223,7 +202,7 @@ export default function Intro({ skipEntrance = false }) {
           return
         }
 
-        gsap.timeline({
+        const entrance = gsap.timeline({
           defaults: {
             ease: 'power2.out',
           },
@@ -242,6 +221,15 @@ export default function Intro({ skipEntrance = false }) {
             duration: 0.8,
             stagger: 0.15,
           })
+
+        // A user gesture finishes the opening instead of trapping the wheel.
+        const finishEntrance = () => {
+          if (scrollStarted) return
+          entrance.progress(1)
+          context.startScrollTimeline()
+        }
+        window.addEventListener('portfolio:intro-finish', finishEntrance)
+        return () => window.removeEventListener('portfolio:intro-finish', finishEntrance)
       }
     )
 
@@ -289,7 +277,18 @@ export default function Intro({ skipEntrance = false }) {
                 <img src="/images/intro/portfolio.svg" alt="Portfolio" width="544" height="438" />
               </h1>
             </div>
-            
+
+            <div className="cover-nav">
+              <ul className="nav-list">
+                {sleeveMenu.map(([label, description]) => (
+                  <li key={label}>
+                    <span className="nav-title">{label}</span>
+                    <span className="nav-desc">{description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="cover-footer">
               <p className="cover-scroll">
                 SCROLL

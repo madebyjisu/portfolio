@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { gsap, ScrollTrigger } from './gsap.js'
+import { ScrollTrigger } from './gsap.js'
 
-// CHAPTER_SCROLL_V2 / INDEX_HOVER_PREVIEW_V3: one owner for desktop chapter movement.
+// CHAPTER_SCROLL_V5: one scroll controller, no INDEX dwell timer.
 const navigationEvent = 'portfolio:chapter-navigate'
+const finishIntroEvent = 'portfolio:intro-finish'
 const desktopQuery = '(min-width: 1280px) and (prefers-reduced-motion: no-preference)'
 
 export function scrollToChapter(target) {
@@ -13,8 +14,8 @@ export function scrollToChapter(target) {
 
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 'instant' : 'smooth'
-    if (typeof target === 'number') {
-        window.scrollTo({ top: target, behavior })
+    if (typeof target === 'number' || target === 'top') {
+        window.scrollTo({ top: target === 'top' ? 0 : target, behavior })
     } else {
         document.getElementById(target)?.scrollIntoView({ behavior, block: 'start' })
     }
@@ -24,37 +25,32 @@ export default function useChapterScroll() {
     useEffect(() => {
         const media = window.matchMedia(desktopQuery)
         const tolerance = 8
-        const gestureGap = 150
-        const wheelThreshold = 12
-        let lastWheelAt = -Infinity
-        let accumulated = 0
-        let direction = 0
-        let consumed = false
-        let moving = false
-        let blockedUntil = 0
-        let tween = null
-        let pending = null
         let frame = null
+        let moving = false
+        let lastWheelAt = -Infinity
+        let lastActionAt = -Infinity
+        let lastDirection = 0
 
-        const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-        const clamp = y => Math.min(maxScroll(), Math.max(0, Math.round(y)))
+        const clamp = y => Math.max(0, Math.min(Math.round(y),
+            Math.max(0, document.documentElement.scrollHeight - window.innerHeight)))
         const headerHeight = () => document.querySelector('.main-header')?.offsetHeight || 90
         const getIntro = () => {
-            const sequence = document.querySelector('.intro-sequence')
-            return ScrollTrigger.getAll().find(trigger =>
-                trigger.trigger === sequence && Number.isFinite(trigger.animation?.labels?.indexReady))
+            const trigger = ScrollTrigger.getById('portfolio-intro')
+            return trigger && Number.isFinite(trigger.start) &&
+                Number.isFinite(trigger.end) && trigger.end > trigger.start
+                ? trigger : null
         }
-        const getIndexY = trigger => {
-            const timeline = trigger.animation
-            const duration = timeline.duration()
-            // Stop halfway through the fully-visible INDEX hold, not at the fade boundary.
-            const ready = timeline.labels.indexReady
-            const holdCenter = ready + (duration - ready) * 0.5
-            return clamp(trigger.start + (trigger.end - trigger.start) * holdCenter / duration)
+        const ensureIntro = () => {
+            let trigger = getIntro()
+            if (!trigger) {
+                // The opening animation can finish early on the user's first gesture.
+                window.dispatchEvent(new Event(finishIntroEvent))
+                trigger = getIntro()
+            }
+            return trigger
         }
-        // INDEX_WHEEL_DIRECT_V4: no gesture cooldown while the completed INDEX is displayed.
-        const isIndexPosition = (intro, y = window.scrollY) => {
-            if (!intro) return false
+        const getIndexY = intro => clamp(intro.end - 3)
+        const atIndex = (intro, y) => {
             const timeline = intro.animation
             const duration = timeline?.duration()
             const ready = timeline?.labels?.indexReady
@@ -62,125 +58,73 @@ export default function useChapterScroll() {
             const readyY = intro.start + (intro.end - intro.start) * ready / duration
             return y >= readyY - tolerance && y <= intro.end + tolerance
         }
-        const getSectionY = id => {
+        const sectionY = id => {
             const section = document.getElementById(id)
             return section ? clamp(section.getBoundingClientRect().top + window.scrollY - headerHeight()) : null
         }
-        const getStops = intro => {
-            const stops = [0, getIndexY(intro)]
+        const stops = intro => {
+            const list = [0, getIndexY(intro)]
             const addSection = id => {
                 const section = document.getElementById(id)
-                const start = getSectionY(id)
+                const start = sectionY(id)
                 if (!section || start === null) return
-                stops.push(start)
-                // On short desktop viewports, allow the remaining content to be read.
-                const extra = section.offsetHeight - (window.innerHeight - headerHeight())
-                if (extra > 32) {
+                list.push(start)
+                const viewport = window.innerHeight - headerHeight()
+                if (section.offsetHeight > viewport + 32) {
                     const end = clamp(section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight)
-                    const step = Math.max(100, window.innerHeight - headerHeight() - 48)
-                    for (let y = start + step; y < end - tolerance; y += step) stops.push(clamp(y))
-                    stops.push(end)
+                    const step = Math.max(100, viewport - 48)
+                    for (let y = start + step; y < end - tolerance; y += step) list.push(clamp(y))
+                    list.push(end)
                 }
             }
             addSection('about')
             const skill = ScrollTrigger.getById('skill-cards')
-            if (skill) {
-                stops.push(clamp(skill.start), clamp((skill.start + skill.end) / 2), clamp(skill.end))
-            } else {
-                addSection('skill')
-            }
+            if (skill && Number.isFinite(skill.start) && Number.isFinite(skill.end)) {
+                list.push(clamp(skill.start), clamp((skill.start + skill.end) / 2), clamp(skill.end))
+            } else addSection('skill')
             addSection('works')
             addSection('contact')
-            return [...new Set(stops.filter(Number.isFinite))].sort((a, b) => a - b)
+            return [...new Set(list)].sort((a, b) => a - b)
         }
         const stopMotion = () => {
-            tween?.kill()
-            tween = null
+            if (frame !== null) cancelAnimationFrame(frame)
+            frame = null
             moving = false
         }
-        const moveTo = (target, intro, replace = false) => {
-            if (moving && !replace) return
+        const moveTo = (target, intro) => {
             stopMotion()
-            const y = clamp(target)
             const start = window.scrollY
+            const end = clamp(target)
+            if (Math.abs(end - start) <= 1) return
             const indexY = getIndexY(intro)
-            const introTransition = Math.min(start, y) < indexY - tolerance && Math.max(start, y) > tolerance
-            consumed = true
-            intro.getTween(true)?.kill()
-            if (Math.abs(start - y) <= 1) {
-                blockedUntil = performance.now() + 150
-                return
-            }
+            const duration = Math.min(start, end) < indexY - tolerance ? 720 : 500
+            const startedAt = performance.now()
             moving = true
-            const pos = { y: start }
-            tween = gsap.to(pos, {
-                y,
-                duration: introTransition ? 0.85 : 0.55,
-                ease: 'power2.inOut',
-                onUpdate: () => window.scrollTo({ top: pos.y, behavior: 'instant' }),
-                onComplete: () => {
-                    window.scrollTo({ top: y, behavior: 'instant' })
+            const tick = now => {
+                const t = Math.min(1, Math.max(0, (now - startedAt) / duration))
+                const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
+                window.scrollTo({ top: t === 1 ? end : start + (end - start) * eased, behavior: 'instant' })
+                ScrollTrigger.update()
+                if (t < 1) frame = requestAnimationFrame(tick)
+                else {
+                    frame = null
                     moving = false
-                    tween = null
-                    blockedUntil = 0 // No extra dwell after a chapter transition.
-                },
-                onInterrupt: () => { moving = false },
-            })
-        }
-        const goTo = (target, intro) => {
-            const y = target === 'index' ? getIndexY(intro)
-                : target === 'top' ? 0
-                : typeof target === 'number' ? target : getSectionY(target)
-            if (Number.isFinite(y)) moveTo(y, intro, true)
-        }
-        const step = (dir, intro) => {
-            const y = window.scrollY
-            if (isIndexPosition(intro, y)) {
-                const target = dir > 0 ? getSectionY('about') : 0
-                if (Number.isFinite(target)) moveTo(target, intro)
-                return
-            }
-            const worksY = getSectionY('works')
-            // Dispatch only when aligned at WORKS, retaining its existing project controls.
-            if (worksY !== null && Math.abs(y - worksY) <= tolerance) {
-                const event = new CustomEvent('works:chapter-step', {
-                    detail: { direction: dir }, cancelable: true,
-                })
-                if (!window.dispatchEvent(event)) {
-                    consumed = true
-                    blockedUntil = performance.now() + 300
-                    return
                 }
             }
-            const stops = getStops(intro)
-            const next = dir > 0 ? stops.find(stop => stop > y + tolerance)
-                : [...stops].reverse().find(stop => stop < y - tolerance)
-            if (next !== undefined) moveTo(next, intro)
+            frame = requestAnimationFrame(tick)
         }
-        const resolvePending = () => {
-            if (!pending || frame !== null) return
-            frame = requestAnimationFrame(() => {
-                frame = null
-                const intro = getIntro()
-                if (!media.matches || !intro || !pending) return
-                const request = pending
-                pending = null
-                if (request.kind === 'step') step(request.direction, intro)
-                else goTo(request.target, intro)
-            })
-        }
+        const targetY = (target, intro) => target === 'index' ? getIndexY(intro)
+            : target === 'top' ? 0 : typeof target === 'number' ? target : sectionY(target)
+
         const onNavigate = e => {
             if (!media.matches) return
-            const target = e.detail?.target
-            if (typeof target !== 'number' && typeof target !== 'string') return
+            const intro = ensureIntro()
+            if (!intro) return // Native scroll fallback; never trap input.
+            const target = targetY(e.detail?.target, intro)
+            if (!Number.isFinite(target)) return
             e.preventDefault()
-            const intro = getIntro()
-            if (intro) {
-                pending = null
-                goTo(target, intro)
-            } else {
-                pending = { kind: 'navigate', target }
-            }
+            lastActionAt = -Infinity
+            moveTo(target, intro)
         }
         const canScrollInside = (target, dir) => {
             if (!(target instanceof Element)) return false
@@ -192,69 +136,77 @@ export default function useChapterScroll() {
             return false
         }
         const onWheel = e => {
-            if (!media.matches || e.defaultPrevented || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.cancelable) return
+            if (!media.matches || e.defaultPrevented || e.ctrlKey || !e.deltaY ||
+                Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.cancelable) return
             const dir = Math.sign(e.deltaY)
             if (canScrollInside(e.target, dir)) return
-            e.preventDefault()
+
+            const intro = ensureIntro()
+            if (!intro) return // No preventDefault unless a working trigger exists.
             const now = performance.now()
-            if (now - lastWheelAt > gestureGap) {
-                consumed = false
-                accumulated = 0
-                direction = 0
-            }
+            const sameGesture = dir === lastDirection && now - lastWheelAt < 110
             lastWheelAt = now
-            // Do not queue transitions while a tween is moving. At INDEX, allow
-            // subsequent wheel input immediately, regardless of prior gesture state.
-            const atIndex = !moving && isIndexPosition(getIntro())
-            if (moving || (!atIndex && (consumed || now < blockedUntil))) {
-                consumed = true
+            lastDirection = dir
+            if (moving) {
+                e.preventDefault()
                 return
             }
-            if (atIndex && consumed) {
-                consumed = false
-                accumulated = 0
-                direction = 0
-            }
-            if (direction !== dir) accumulated = 0
-            direction = dir
-            accumulated += Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1)
-            if (accumulated < wheelThreshold) return
-            consumed = true
-            const intro = getIntro()
-            if (!intro) {
-                // The entrance timeline is still running; remember only one gesture.
-                pending = dir > 0 ? { kind: 'step', direction: dir } : null
+
+            const y = window.scrollY
+            const index = atIndex(intro, y)
+            // No waiting or accumulated wheel threshold at INDEX.
+            if (index) {
+                const target = dir > 0 ? sectionY('about') : 0
+                if (Number.isFinite(target) && Math.abs(target - y) > tolerance) {
+                    e.preventDefault()
+                    lastActionAt = now
+                    moveTo(target, intro)
+                }
                 return
             }
-            step(dir, intro)
+            // Suppress only a short burst of residual wheel events outside INDEX.
+            if (sameGesture && now - lastActionAt < 700) {
+                e.preventDefault()
+                return
+            }
+            const worksY = sectionY('works')
+            if (worksY !== null && Math.abs(y - worksY) <= tolerance) {
+                const event = new CustomEvent('works:chapter-step', {
+                    detail: { direction: dir }, cancelable: true,
+                })
+                if (!window.dispatchEvent(event)) {
+                    e.preventDefault()
+                    lastActionAt = now
+                    return
+                }
+            }
+            const list = stops(intro)
+            const next = dir > 0 ? list.find(stop => stop > y + tolerance)
+                : [...list].reverse().find(stop => stop < y - tolerance)
+            if (next === undefined) return // Keep native scrolling at boundaries.
+            e.preventDefault()
+            lastActionAt = now
+            moveTo(next, intro)
         }
-        const onModeChange = () => {
-            pending = null
+        const reset = () => {
             stopMotion()
-            consumed = false
-            blockedUntil = 0
             lastWheelAt = -Infinity
+            lastActionAt = -Infinity
+            lastDirection = 0
         }
-        // Keyboard / scrollbar users can still navigate natively.
         const onKeyDown = e => {
-            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
-                pending = null
-                stopMotion()
-            }
+            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) reset()
         }
         window.addEventListener('wheel', onWheel, { passive: false })
         window.addEventListener(navigationEvent, onNavigate)
         window.addEventListener('keydown', onKeyDown)
-        media.addEventListener('change', onModeChange)
-        ScrollTrigger.addEventListener('refresh', resolvePending)
+        media.addEventListener('change', reset)
         return () => {
             window.removeEventListener('wheel', onWheel)
             window.removeEventListener(navigationEvent, onNavigate)
             window.removeEventListener('keydown', onKeyDown)
-            media.removeEventListener('change', onModeChange)
-            ScrollTrigger.removeEventListener('refresh', resolvePending)
-            if (frame !== null) cancelAnimationFrame(frame)
-            stopMotion()
+            media.removeEventListener('change', reset)
+            reset()
         }
     }, [])
 }

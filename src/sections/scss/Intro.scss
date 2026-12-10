@@ -123,6 +123,42 @@
     pointer-events: none;
   }
 
+  .cover-nav {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    color: map.get(styles.$colors, 'ink/sleeve-menu');
+    z-index: 3;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .nav-title {
+    @include styles.text-style('Portfolio/Cover/Menu');
+  }
+
+  .nav-desc {
+    @include styles.font-family(styles.$font-dm-sans);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
   .cover-logo img {
     width: 100%;
     height: auto;
