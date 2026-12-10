@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { scrollToChapter } from '../hooks/useChapterScroll.js'
 import './scss/Index.scss'
 
 const imagePath = '/images/index'
@@ -49,7 +50,10 @@ const formatTime = (seconds) => {
 export default function Index() {
     const [activeIndex, setActiveIndex] = useState(0)
     const [elapsedSeconds, setElapsedSeconds] = useState(0)
+    const [isPreviewing, setIsPreviewing] = useState(false)
+    const elapsedMsRef = useRef(0)
 
+    const sectionRef = useRef(null)
     const orbitRef = useRef(null)
 
     const activeTrack = tracks[activeIndex]
@@ -58,43 +62,67 @@ export default function Index() {
     // 원형 재생바 및 재생 시간
     // ========================================
 
+    // INDEX_HOVER_PREVIEW_V3: display-only playback while hovering or keyboard focusing.
     useEffect(() => {
-        const startedAt = performance.now()
-        const durationMs = activeTrack.duration * 1000
+        const section = sectionRef.current
+        if (!section || !isPreviewing) return
 
-        let frameId
-        let lastSecond = -1
+        const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+        const durationMs = activeTrack.duration * 1000
+        let frameId = null
+        let previousTime = null
+        let lastSecond = Math.floor(elapsedMsRef.current / 1000)
+        let inView = false
+        let running = false
 
         const animate = (now) => {
-            const elapsedMs =
-                Math.max(0, now - startedAt) % durationMs
-
-            const seconds = Math.floor(elapsedMs / 1000)
-            const progress = elapsedMs / durationMs
-
-            // 원형 재생바의 회전 각도
-            const angle = -38.6 + progress * 360
-
-            orbitRef.current?.style.setProperty(
-                '--orbit-angle',
-                `${angle}deg`
-            )
-
-            // 초가 변경될 때만 React 상태 업데이트
-            if (lastSecond !== seconds) {
+            if (!running) return
+            if (previousTime !== null) {
+                elapsedMsRef.current = (elapsedMsRef.current + Math.max(0, now - previousTime)) % durationMs
+            }
+            previousTime = now
+            const seconds = Math.floor(elapsedMsRef.current / 1000)
+            const progress = elapsedMsRef.current / durationMs
+            orbitRef.current?.style.setProperty('--orbit-angle', `${-38.6 + progress * 360}deg`)
+            if (seconds !== lastSecond) {
                 setElapsedSeconds(seconds)
                 lastSecond = seconds
             }
-
             frameId = requestAnimationFrame(animate)
         }
-
-        frameId = requestAnimationFrame(animate)
-
-        return () => {
-            cancelAnimationFrame(frameId)
+        const pause = () => {
+            running = false
+            if (frameId !== null) cancelAnimationFrame(frameId)
+            frameId = null
+            previousTime = null
         }
-    }, [activeIndex, activeTrack.duration])
+        const syncPlayback = () => {
+            const style = window.getComputedStyle(section)
+            const canPlay = media.matches && !document.hidden && inView &&
+                style.visibility === 'visible' && Number(style.opacity) >= 0.98
+            if (!canPlay) pause()
+            else if (!running) {
+                running = true
+                frameId = requestAnimationFrame(animate)
+            }
+        }
+        const intersection = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting && entry.intersectionRatio >= 0.3
+            syncPlayback()
+        }, { threshold: [0, 0.3] })
+        const visibility = new MutationObserver(syncPlayback)
+        intersection.observe(section)
+        visibility.observe(section, { attributes: true, attributeFilter: ['style', 'class'] })
+        document.addEventListener('visibilitychange', syncPlayback)
+        media.addEventListener('change', syncPlayback)
+        return () => {
+            intersection.disconnect()
+            visibility.disconnect()
+            document.removeEventListener('visibilitychange', syncPlayback)
+            media.removeEventListener('change', syncPlayback)
+            pause()
+        }
+    }, [activeIndex, activeTrack.duration, isPreviewing])
 
     // ========================================
     // 트랙 변경
@@ -103,6 +131,7 @@ export default function Index() {
     const selectTrack = (index) => {
         if (index === activeIndex) return
 
+        elapsedMsRef.current = 0
         setElapsedSeconds(0)
         setActiveIndex(index)
 
@@ -113,16 +142,12 @@ export default function Index() {
     }
 
     const moveToSection = (id) => {
-        document.getElementById(id)?.scrollIntoView({
-            behavior: window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches ? 'instant' : 'smooth',
-            block: 'start',
-        })
+        scrollToChapter(id)
     }
 
     return (
         <section
+            ref={sectionRef}
             className="index"
             id="index"
             aria-labelledby="index-title"
@@ -205,14 +230,21 @@ export default function Index() {
                                     <button
                                         type="button"
                                         className="track-button"
-                                        onMouseEnter={() =>
+                                        onMouseEnter={() => {
                                             selectTrack(index)
-                                        }
-                                        onFocus={() =>
+                                            setIsPreviewing(true)
+                                        }}
+                                        onMouseLeave={() => setIsPreviewing(false)}
+                                        onFocus={(event) => {
                                             selectTrack(index)
-                                        }
+                                            if (event.currentTarget.matches(':focus-visible')) {
+                                                setIsPreviewing(true)
+                                            }
+                                        }}
+                                        onBlur={() => setIsPreviewing(false)}
                                         onClick={() => {
                                             selectTrack(index)
+                                            setIsPreviewing(false)
                                             moveToSection(track.id)
                                         }}
                                     >

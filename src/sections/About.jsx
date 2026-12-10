@@ -96,18 +96,19 @@ export default function About() {
                     stagger: 0.1,
                 }, 1)
 
-                // ABOUT ME가 화면에 들어오면 실행
-                const observer = new IntersectionObserver(
-                    ([entry]) => {
-                        if (entry.isIntersecting) {
-                            tl.play()
-                            observer.disconnect()
-                        }
-                    },
-                    {
-                        threshold: 0.3,
+                // ABOUT ME: replay after a genuine exit and re-entry.
+                let hasEntered = false
+                const observer = new IntersectionObserver(([entry]) => {
+                    const visible = entry.intersectionRect.height
+                    const viewport = Math.min(entry.boundingClientRect.height, window.innerHeight)
+                    if (!hasEntered && entry.isIntersecting && visible >= viewport * 0.45) {
+                        hasEntered = true
+                        tl.restart()
+                    } else if (hasEntered && (!entry.isIntersecting || visible <= viewport * 0.10)) {
+                        hasEntered = false
+                        tl.pause(0)
                     }
-                )
+                }, { threshold: [0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6] })
 
                 observer.observe(section)
 

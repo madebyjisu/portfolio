@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../hooks/gsap.js'
 import { icons } from '../data/icons.js'
+import { scrollToChapter } from '../hooks/useChapterScroll.js'
 import './scss/Skill.scss'
 
 const skills = [
@@ -151,32 +152,15 @@ export default function Skill() {
 
     const moveNextCard = () => {
         const trigger = triggerRef.current
-
         if (!trigger) return
-
         const current = trigger.progress
-
-        // 마지막 카드에서 WORKS로 이동
         if (current >= 0.99) {
-            document.getElementById('works')
-                ?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start',
-                })
-
+            scrollToChapter('works')
             return
         }
-
         const next = current < 0.49 ? 0.5 : 1
-
-        const target =
-            trigger.start +
-            (trigger.end - trigger.start) * next
-
-        window.scrollTo({
-            top: target,
-            behavior: 'smooth',
-        })
+        const target = trigger.start + (trigger.end - trigger.start) * next
+        scrollToChapter(target)
     }
 
     return (

@@ -7,13 +7,6 @@ import './scss/Intro.scss'
 const baseWidth = 1920
 const baseHeight = 1080
 
-const sleeveMenu = [
-  ['01. ABOUT ME', 'Behind the Design'],
-  ['02. SKILL', 'My Creative Toolkit'],
-  ['03. WORKS', 'Selected Projects'],
-  ['04. CONTACT', "Let's Connect"],
-]
-
 export default function Intro({ skipEntrance = false }) {
   const introRef = useRef(null)
   const stageRef = useRef(null)
@@ -133,6 +126,9 @@ export default function Intro({ skipEntrance = false }) {
               // 챕터 단위 스크롤 효과
               snap: {
                 snapTo: (progress, self) => {
+                  // Desktop chapter hook controls the target; no competing snap.
+                  if (window.matchMedia('(min-width: 1280px)').matches) return progress
+
                   const indexReady =
                     scrollTl.labels.indexReady /
                     scrollTl.duration()
@@ -293,18 +289,7 @@ export default function Intro({ skipEntrance = false }) {
                 <img src="/images/intro/portfolio.svg" alt="Portfolio" width="544" height="438" />
               </h1>
             </div>
-            <div className="nav cover-nav">
-              <ul className="nav-list" aria-label="Portfolio sections">
-                {sleeveMenu.map(([label, description]) => (
-                  <li key={label}>
-                    <a>
-                      <span className="nav-title">{label}</span>
-                      <span className="nav-desc">{description}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            
             <div className="cover-footer">
               <p className="cover-scroll">
                 SCROLL

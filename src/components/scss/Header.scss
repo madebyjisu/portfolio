@@ -143,3 +143,20 @@
         transition: none;
     }
 }
+
+// WORKS background follows the selected project.
+.main-content:has(> .works.sky)
+    > .main-header:has(a[href='#works'].active) {
+    background-color: map.get($colors, 'surface/header-sky');
+}
+
+// CHAPTER_HEADER_OPAQUE: keep the previous SKILL card from showing through.
+.home-page .main-content > .main-header {
+    backdrop-filter: none;
+    &.cream { background-color: $color-background; }
+    &.sky { background-color: $color-primary; }
+}
+.home-page .main-content:has(> .works.sky)
+    > .main-header:has(a[href='#works'].active) {
+    background-color: $color-primary;
+}

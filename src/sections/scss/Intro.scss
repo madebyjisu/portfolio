@@ -128,56 +128,6 @@
     height: auto;
   }
 
-  .cover-nav {
-    position: absolute;
-    top: 35%;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 78%;
-    color: map.get(styles.$colors, 'ink/sleeve-menu');
-    z-index: 3;
-  }
-
-  .nav-list {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav-list li a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-
-    color: inherit;
-    text-decoration: none;
-
-    transition:
-      color 0.35s ease,
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .nav-list li a:hover {
-    color: map.get(styles.$colors, 'ink/white');
-    transform: translateY(-5px);
-  }
-
-  .nav-title {
-    @include styles.text-style('Portfolio/Cover/Menu');
-  }
-
-  .nav-desc {
-    @include styles.font-family(styles.$font-dm-sans);
-    font-size: 15px;
-    font-weight: 500;
-  }
-
   .cover-scroll {
     position: absolute;
     bottom: 3%;

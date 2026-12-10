@@ -71,7 +71,15 @@ function ProjectLink({ href, children, primary = false }) {
 export default function Works() {
     const sectionRef = useRef(null)
 
-    const [activeIndex, setActiveIndex] = useState(0)
+    const [activeIndex, setActiveIndex] = useState(() => {
+        try {
+            const savedSlug = sessionStorage.getItem('portfolio-active-project')
+            const savedIndex = projects.findIndex((item) => item.slug === savedSlug)
+            return savedIndex >= 0 ? savedIndex : 0
+        } catch {
+            return 0
+        }
+    })
     const [isPlaying, setIsPlaying] = useState(true)
     const [isRepeat, setIsRepeat] = useState(false)
     const [isQueueOpen, setIsQueueOpen] = useState(false)
@@ -79,6 +87,15 @@ export default function Works() {
     const [elapsed, setElapsed] = useState(0)
 
     const project = projects[activeIndex]
+
+    // Remember the current track in this browser tab.
+    useEffect(() => {
+        try {
+            sessionStorage.setItem('portfolio-active-project', project.slug)
+        } catch {
+            // Storage can be unavailable in restricted browser environments.
+        }
+    }, [project.slug])
 
     const progress =
         (elapsed / project.duration) * 100

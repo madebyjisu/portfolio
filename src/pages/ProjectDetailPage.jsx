@@ -168,11 +168,19 @@ export default function ProjectDetailPage() {
 
   // 다른 프로젝트 상세 페이지로 이동하면 상단에서 시작
   useLayoutEffect(() => {
+    if (projectIndex >= 0) {
+      try {
+        sessionStorage.setItem('portfolio-active-project', slug)
+      } catch {
+        // Keep navigation available even when storage is blocked.
+      }
+    }
+
     window.scrollTo({
       top: 0,
       behavior: 'instant',
     })
-  }, [slug])
+  }, [slug, projectIndex])
 
   if (!project) {
     return <NotFoundPage />

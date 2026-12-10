@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { scrollToChapter } from '../hooks/useChapterScroll.js'
 import './scss/Header.scss'
 
 const menus = [
@@ -52,29 +53,12 @@ export default function Header() {
     // 메뉴 클릭 시 해당 섹션 이동
     const moveToSection = (e, id) => {
         e.preventDefault()
-
-        const section = document.getElementById(id)
-
-        if (!section) return
-
-        section.scrollIntoView({
-            behavior: window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches ? 'instant' : 'smooth',
-            block: 'start',
-        })
+        scrollToChapter(id)
     }
 
-    // 로고 클릭 시 인트로 이동
     const moveToTop = (e) => {
         e.preventDefault()
-
-        window.scrollTo({
-            top: 0,
-            behavior: window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches ? 'instant' : 'smooth',
-        })
+        scrollToChapter(0)
     }
 
     return (

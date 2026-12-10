@@ -1,329 +1,260 @@
 import { useEffect } from 'react'
 import { gsap, ScrollTrigger } from './gsap.js'
 
+// CHAPTER_SCROLL_V2 / INDEX_HOVER_PREVIEW_V3: one owner for desktop chapter movement.
+const navigationEvent = 'portfolio:chapter-navigate'
+const desktopQuery = '(min-width: 1280px) and (prefers-reduced-motion: no-preference)'
+
+export function scrollToChapter(target) {
+    const event = new CustomEvent(navigationEvent, {
+        detail: { target }, cancelable: true,
+    })
+    if (!window.dispatchEvent(event)) return
+
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant' : 'smooth'
+    if (typeof target === 'number') {
+        window.scrollTo({ top: target, behavior })
+    } else {
+        document.getElementById(target)?.scrollIntoView({ behavior, block: 'start' })
+    }
+}
+
 export default function useChapterScroll() {
     useEffect(() => {
-        const media = window.matchMedia(
-            '(min-width: 1280px) and (prefers-reduced-motion: no-preference)'
-        )
-
-        let isMoving = false
-        let scrollTween = null
-        let lastWheelAt = 0
+        const media = window.matchMedia(desktopQuery)
+        const tolerance = 8
+        const gestureGap = 150
+        const wheelThreshold = 12
+        let lastWheelAt = -Infinity
+        let accumulated = 0
+        let direction = 0
         let consumed = false
+        let moving = false
+        let blockedUntil = 0
+        let tween = null
+        let pending = null
+        let frame = null
 
-        const tolerance = 4
-        const wheelDelay = 200
-
-        // ========================================
-        // 1. INTRO ScrollTrigger 가져오기
-        // ========================================
-
-        const getIntroTrigger = () => {
-            const sequence = document.querySelector(
-                '.intro-sequence'
-            )
-
-            return ScrollTrigger.getAll().find(
-                (trigger) => trigger.trigger === sequence
-            )
+        const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+        const clamp = y => Math.min(maxScroll(), Math.max(0, Math.round(y)))
+        const headerHeight = () => document.querySelector('.main-header')?.offsetHeight || 90
+        const getIntro = () => {
+            const sequence = document.querySelector('.intro-sequence')
+            return ScrollTrigger.getAll().find(trigger =>
+                trigger.trigger === sequence && Number.isFinite(trigger.animation?.labels?.indexReady))
         }
-
-        // ========================================
-        // 2. INDEX 완성 위치 계산
-        // ========================================
-
-        const getIndexPosition = (trigger) => {
+        const getIndexY = trigger => {
             const timeline = trigger.animation
-
-            if (!timeline || !timeline.duration()) {
-                return trigger.end
-            }
-
-            const readyTime = timeline.labels.indexReady
-
-            if (readyTime === undefined) {
-                return trigger.end
-            }
-
-            return trigger.start +
-                (trigger.end - trigger.start) *
-                (readyTime / timeline.duration())
+            const duration = timeline.duration()
+            // Stop halfway through the fully-visible INDEX hold, not at the fade boundary.
+            const ready = timeline.labels.indexReady
+            const holdCenter = ready + (duration - ready) * 0.5
+            return clamp(trigger.start + (trigger.end - trigger.start) * holdCenter / duration)
         }
-
-        // ========================================
-        // 3. 섹션별 실제 스크롤 위치
-        // ========================================
-
-        const getSectionPosition = (id) => {
+        // INDEX_WHEEL_DIRECT_V4: no gesture cooldown while the completed INDEX is displayed.
+        const isIndexPosition = (intro, y = window.scrollY) => {
+            if (!intro) return false
+            const timeline = intro.animation
+            const duration = timeline?.duration()
+            const ready = timeline?.labels?.indexReady
+            if (!duration || !Number.isFinite(ready)) return false
+            const readyY = intro.start + (intro.end - intro.start) * ready / duration
+            return y >= readyY - tolerance && y <= intro.end + tolerance
+        }
+        const getSectionY = id => {
             const section = document.getElementById(id)
-
-            if (!section) return null
-
-            const header = document.querySelector(
-                '.main-header'
-            )
-
-            const headerHeight =
-                header?.offsetHeight || 90
-
-            return section.getBoundingClientRect().top +
-                window.scrollY -
-                headerHeight
+            return section ? clamp(section.getBoundingClientRect().top + window.scrollY - headerHeight()) : null
         }
-
-        // ========================================
-        // 4. 전체 챕터 정지 위치
-        // ========================================
-
-        const getStops = (introTrigger) => {
-            const stops = [
-                getIndexPosition(introTrigger),
-                getSectionPosition('about'),
-            ]
-
-            const skillTrigger =
-                ScrollTrigger.getById('skill-cards')
-
-            if (skillTrigger) {
-                stops.push(
-                    skillTrigger.start,
-
-                    skillTrigger.start +
-                    (skillTrigger.end - skillTrigger.start) / 2,
-
-                    skillTrigger.end
-                )
+        const getStops = intro => {
+            const stops = [0, getIndexY(intro)]
+            const addSection = id => {
+                const section = document.getElementById(id)
+                const start = getSectionY(id)
+                if (!section || start === null) return
+                stops.push(start)
+                // On short desktop viewports, allow the remaining content to be read.
+                const extra = section.offsetHeight - (window.innerHeight - headerHeight())
+                if (extra > 32) {
+                    const end = clamp(section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight)
+                    const step = Math.max(100, window.innerHeight - headerHeight() - 48)
+                    for (let y = start + step; y < end - tolerance; y += step) stops.push(clamp(y))
+                    stops.push(end)
+                }
+            }
+            addSection('about')
+            const skill = ScrollTrigger.getById('skill-cards')
+            if (skill) {
+                stops.push(clamp(skill.start), clamp((skill.start + skill.end) / 2), clamp(skill.end))
             } else {
-                stops.push(getSectionPosition('skill'))
+                addSection('skill')
             }
-
-            stops.push(
-                getSectionPosition('works'),
-                getSectionPosition('contact')
-            )
-
-            const maxScroll = Math.max(
-                0,
-                document.documentElement.scrollHeight -
-                window.innerHeight
-            )
-
-            return [...new Set(
-                stops
-                    .filter(Number.isFinite)
-                    .map((position) =>
-                        Math.round(
-                            Math.max(
-                                0,
-                                Math.min(maxScroll, position)
-                            )
-                        )
-                    )
-            )].sort((a, b) => a - b)
+            addSection('works')
+            addSection('contact')
+            return [...new Set(stops.filter(Number.isFinite))].sort((a, b) => a - b)
         }
-
-        // ========================================
-        // 5. 챕터 이동 애니메이션
-        // ========================================
-
-        const moveTo = (targetY) => {
-            if (isMoving) return
-
-            isMoving = true
+        const stopMotion = () => {
+            tween?.kill()
+            tween = null
+            moving = false
+        }
+        const moveTo = (target, intro, replace = false) => {
+            if (moving && !replace) return
+            stopMotion()
+            const y = clamp(target)
+            const start = window.scrollY
+            const indexY = getIndexY(intro)
+            const introTransition = Math.min(start, y) < indexY - tolerance && Math.max(start, y) > tolerance
             consumed = true
-
-            // 기존 INTRO 스냅 애니메이션과 충돌 방지
-            getIntroTrigger()?.getTween(true)?.kill()
-
-            const position = {
-                y: window.scrollY,
+            intro.getTween(true)?.kill()
+            if (Math.abs(start - y) <= 1) {
+                blockedUntil = performance.now() + 150
+                return
             }
-
-            scrollTween = gsap.to(position, {
-                y: targetY,
-
-                duration: 0.65,
-                ease: 'power3.inOut',
-
-                onUpdate: () => {
-                    window.scrollTo({
-                        top: position.y,
-                        behavior: 'instant',
-                    })
-                },
-
+            moving = true
+            const pos = { y: start }
+            tween = gsap.to(pos, {
+                y,
+                duration: introTransition ? 0.85 : 0.55,
+                ease: 'power2.inOut',
+                onUpdate: () => window.scrollTo({ top: pos.y, behavior: 'instant' }),
                 onComplete: () => {
-                    isMoving = false
+                    window.scrollTo({ top: y, behavior: 'instant' })
+                    moving = false
+                    tween = null
+                    blockedUntil = 0 // No extra dwell after a chapter transition.
                 },
-
-                onInterrupt: () => {
-                    isMoving = false
-                },
+                onInterrupt: () => { moving = false },
             })
         }
-
-        // ========================================
-        // 6. 마우스 휠 이벤트
-        // ========================================
-
-        const handleWheel = (e) => {
-            if (
-                !media.matches ||
-                e.ctrlKey ||
-                e.deltaY === 0 ||
-                Math.abs(e.deltaX) > Math.abs(e.deltaY)
-            ) return
-
-            if (
-                e.target instanceof Element &&
-                e.target.closest(
-                    'input, textarea, select, [contenteditable="true"]'
-                )
-            ) return
-
-            const introTrigger = getIntroTrigger()
-
-            if (!introTrigger) return
-
-            const now = performance.now()
-
-            if (now - lastWheelAt > wheelDelay) {
-                consumed = false
-            }
-
-            lastWheelAt = now
-
-            if (isMoving || consumed) {
-                if (e.cancelable) e.preventDefault()
+        const goTo = (target, intro) => {
+            const y = target === 'index' ? getIndexY(intro)
+                : target === 'top' ? 0
+                : typeof target === 'number' ? target : getSectionY(target)
+            if (Number.isFinite(y)) moveTo(y, intro, true)
+        }
+        const step = (dir, intro) => {
+            const y = window.scrollY
+            if (isIndexPosition(intro, y)) {
+                const target = dir > 0 ? getSectionY('about') : 0
+                if (Number.isFinite(target)) moveTo(target, intro)
                 return
             }
-
-            if (!e.cancelable) return
-
-            const currentY = window.scrollY
-            const indexY = getIndexPosition(introTrigger)
-
-            const delta = e.deltaY *
-                (e.deltaMode === 1
-                    ? 16
-                    : e.deltaMode === 2
-                        ? window.innerHeight
-                        : 1)
-
-            // INTRO 구간의 기존 스크롤 유지
-            if (currentY < indexY - tolerance) {
-                // INDEX 완성 위치를 지나치지 않도록 정지
-                if (
-                    delta > 0 &&
-                    currentY + delta >= indexY
-                ) {
-                    e.preventDefault()
-                    moveTo(indexY)
-                }
-
-                return
-            }
-
-            // INDEX에서 위로 스크롤하면 INTRO로 복귀
-            if (
-                delta < 0 &&
-                currentY <= indexY + tolerance
-            ) {
-                return
-            }
-
-            // INDEX 등장 애니메이션이 끝나기 전에는
-            // 다음 챕터로 넘어가지 않도록 처리
-            const timeline = introTrigger.animation
-            const readyTime = timeline?.labels.indexReady
-
-            if (
-                delta > 0 &&
-                currentY <= introTrigger.end &&
-                Number.isFinite(readyTime) &&
-                timeline.time() < readyTime - 0.02
-            ) {
-                e.preventDefault()
-                consumed = true
-                return
-            }
-
-            // ========================================
-            // WORKS 내부 프로젝트 전환
-            // ========================================
-
-            const worksPosition = getSectionPosition('works')
-
-            const maxScroll = Math.max(
-                0,
-                document.documentElement.scrollHeight -
-                window.innerHeight
-            )
-
-            const worksY = worksPosition === null
-                ? null
-                : Math.round(
-                    Math.max(0, Math.min(maxScroll, worksPosition))
-                )
-
-            if (
-                worksY !== null &&
-                Math.abs(currentY - worksY) <= tolerance
-            ) {
-                const event = new CustomEvent(
-                    'works:chapter-step',
-                    {
-                        detail: {
-                            direction: delta > 0 ? 1 : -1,
-                        },
-                        cancelable: true,
-                    }
-                )
-
-                window.dispatchEvent(event)
-
-                // 프로젝트가 변경되었다면
-                // 실제 페이지 스크롤은 차단
-                if (event.defaultPrevented) {
-                    e.preventDefault()
+            const worksY = getSectionY('works')
+            // Dispatch only when aligned at WORKS, retaining its existing project controls.
+            if (worksY !== null && Math.abs(y - worksY) <= tolerance) {
+                const event = new CustomEvent('works:chapter-step', {
+                    detail: { direction: dir }, cancelable: true,
+                })
+                if (!window.dispatchEvent(event)) {
                     consumed = true
+                    blockedUntil = performance.now() + 300
                     return
                 }
             }
-
-            const stops = getStops(introTrigger)
-
-            // 다음 또는 이전 챕터 찾기
-            const target = delta > 0
-                ? stops.find(
-                    (position) =>
-                        position > currentY + tolerance
-                )
-                : [...stops].reverse().find(
-                    (position) =>
-                        position < currentY - tolerance
-                )
-
-            if (target === undefined) return
-
-            e.preventDefault()
-            moveTo(target)
+            const stops = getStops(intro)
+            const next = dir > 0 ? stops.find(stop => stop > y + tolerance)
+                : [...stops].reverse().find(stop => stop < y - tolerance)
+            if (next !== undefined) moveTo(next, intro)
         }
-
-        window.addEventListener(
-            'wheel',
-            handleWheel,
-            { passive: false }
-        )
-
+        const resolvePending = () => {
+            if (!pending || frame !== null) return
+            frame = requestAnimationFrame(() => {
+                frame = null
+                const intro = getIntro()
+                if (!media.matches || !intro || !pending) return
+                const request = pending
+                pending = null
+                if (request.kind === 'step') step(request.direction, intro)
+                else goTo(request.target, intro)
+            })
+        }
+        const onNavigate = e => {
+            if (!media.matches) return
+            const target = e.detail?.target
+            if (typeof target !== 'number' && typeof target !== 'string') return
+            e.preventDefault()
+            const intro = getIntro()
+            if (intro) {
+                pending = null
+                goTo(target, intro)
+            } else {
+                pending = { kind: 'navigate', target }
+            }
+        }
+        const canScrollInside = (target, dir) => {
+            if (!(target instanceof Element)) return false
+            for (let node = target; node && node !== document.body; node = node.parentElement) {
+                const style = getComputedStyle(node)
+                if (!/(auto|scroll)/.test(style.overflowY) || node.scrollHeight <= node.clientHeight + 1) continue
+                if (dir < 0 ? node.scrollTop > 1 : node.scrollTop + node.clientHeight < node.scrollHeight - 1) return true
+            }
+            return false
+        }
+        const onWheel = e => {
+            if (!media.matches || e.defaultPrevented || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.cancelable) return
+            const dir = Math.sign(e.deltaY)
+            if (canScrollInside(e.target, dir)) return
+            e.preventDefault()
+            const now = performance.now()
+            if (now - lastWheelAt > gestureGap) {
+                consumed = false
+                accumulated = 0
+                direction = 0
+            }
+            lastWheelAt = now
+            // Do not queue transitions while a tween is moving. At INDEX, allow
+            // subsequent wheel input immediately, regardless of prior gesture state.
+            const atIndex = !moving && isIndexPosition(getIntro())
+            if (moving || (!atIndex && (consumed || now < blockedUntil))) {
+                consumed = true
+                return
+            }
+            if (atIndex && consumed) {
+                consumed = false
+                accumulated = 0
+                direction = 0
+            }
+            if (direction !== dir) accumulated = 0
+            direction = dir
+            accumulated += Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1)
+            if (accumulated < wheelThreshold) return
+            consumed = true
+            const intro = getIntro()
+            if (!intro) {
+                // The entrance timeline is still running; remember only one gesture.
+                pending = dir > 0 ? { kind: 'step', direction: dir } : null
+                return
+            }
+            step(dir, intro)
+        }
+        const onModeChange = () => {
+            pending = null
+            stopMotion()
+            consumed = false
+            blockedUntil = 0
+            lastWheelAt = -Infinity
+        }
+        // Keyboard / scrollbar users can still navigate natively.
+        const onKeyDown = e => {
+            if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+                pending = null
+                stopMotion()
+            }
+        }
+        window.addEventListener('wheel', onWheel, { passive: false })
+        window.addEventListener(navigationEvent, onNavigate)
+        window.addEventListener('keydown', onKeyDown)
+        media.addEventListener('change', onModeChange)
+        ScrollTrigger.addEventListener('refresh', resolvePending)
         return () => {
-            window.removeEventListener(
-                'wheel',
-                handleWheel
-            )
-
-            scrollTween?.kill()
+            window.removeEventListener('wheel', onWheel)
+            window.removeEventListener(navigationEvent, onNavigate)
+            window.removeEventListener('keydown', onKeyDown)
+            media.removeEventListener('change', onModeChange)
+            ScrollTrigger.removeEventListener('refresh', resolvePending)
+            if (frame !== null) cancelAnimationFrame(frame)
+            stopMotion()
         }
     }, [])
 }
