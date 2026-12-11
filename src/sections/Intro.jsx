@@ -233,6 +233,35 @@ export default function Intro({ skipEntrance = false }) {
       }
     )
 
+
+    // PORTFOLIO_MOBILE_POLISH_V1: responsive entrance only; no pin or scroll capture.
+    mm.add(
+      '(max-width: 1279px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        if (skipEntrance) return
+
+        // Keep the LP lettering hidden until the sleeve is in place.
+        gsap.set(lpText.children, { autoAlpha: 0 })
+
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+          .from(lp, {
+            y: () => intro.clientHeight * 0.65,
+            autoAlpha: 0,
+            duration: 0.95,
+          })
+          .from(cover, {
+            y: () => intro.clientHeight * 0.55,
+            duration: 0.85,
+            ease: 'power2.out',
+          }, '-=0.12')
+          .to(lpText.children, {
+            autoAlpha: 1,
+            duration: 0.42,
+            stagger: 0.12,
+          }, '-=0.08')
+      }
+    )
+
     return () => {
       mm.revert()
 

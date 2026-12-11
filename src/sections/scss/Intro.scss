@@ -350,3 +350,51 @@
   }
 }
 
+
+// PORTFOLIO_MOBILE_POLISH_V1: center the complete LP/sleeve on the first viewport.
+@media (max-width: 1279px) {
+  .intro {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+
+    .intro-stage {
+      position: relative;
+      inset: auto;
+      flex: 0 1 auto;
+      width: min(100%, 760px);
+      width: min(100%, 760px, max(260px, calc((100dvh - 110px) * 1.25)));
+      height: auto;
+      margin: 0 auto;
+      padding-top: 0;
+      transform: none;
+      container-type: inline-size;
+    }
+
+    // Reserve the visible LP portion using the stage width, not screen width.
+    .intro-stage::before {
+      content: '';
+      display: block;
+      width: 100%;
+      aspect-ratio: 5 / 2;
+    }
+
+    .lp { top: 0; left: 50%; width: 82%; }
+    .lp-img img { display: block; }
+    .cover { margin: 0; }
+
+    // Scale typography with the sleeve, including short landscape viewports.
+    .lp-title { font-size: clamp(13px, 3.5cqw, 32px); }
+    .lp-signature { font-size: clamp(15px, 4cqw, 36px); }
+    .lp-slogan { font-size: clamp(11px, 2.8cqw, 24px); }
+    .lp-copyright, .lp-edition { font-size: clamp(7px, 1.35cqw, 12px); }
+    .nav-title { font-size: clamp(10px, 2.65cqw, 20px); }
+    .nav-desc { font-size: clamp(9px, 2.25cqw, 15px); }
+  }
+}

@@ -490,3 +490,9 @@
         }
     }
 }
+// PORTFOLIO_MOBILE_POLISH_V1: center all icon groups on tablet/mobile.
+@media (max-width: 1279px) {
+  .skill .skill-icons {
+    justify-content: center;
+  }
+}

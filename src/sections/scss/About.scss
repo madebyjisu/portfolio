@@ -561,3 +561,10 @@
   }
 }
 
+
+// PORTFOLIO_MOBILE_POLISH_V1: restore spacing overridden by .about-history ul.
+@media (max-width: 767px) {
+  .about .about-history .certificate-list {
+    padding-top: 18px;
+  }
+}
