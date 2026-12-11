@@ -44,7 +44,7 @@ export const projects = [
     tools: 'FIGMA · REACT · JAVASCRIPT · ZUSTAND · TMDB API',
     duration: 227,
     github: 'https://github.com/madebyjisu/coupangplay-ott',
-    website: '',
+    website: 'https://coupangplay-ott-murex.vercel.app',
   },
   {
     slug: 'national-museum',
@@ -67,6 +67,6 @@ export const projects = [
     tools: 'FIGMA · HTML · CSS · JAVASCRIPT',
     duration: 227,
     github: 'https://github.com/madebyjisu/National-Museum-of-Korea',
-    website: '',
+    website: 'national-museum-of-korea.vercel.app',
   },
 ]
