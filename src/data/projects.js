@@ -67,6 +67,6 @@ export const projects = [
     tools: 'FIGMA · HTML · CSS · JAVASCRIPT',
     duration: 227,
     github: 'https://github.com/madebyjisu/National-Museum-of-Korea',
-    website: 'national-museum-of-korea.vercel.app',
+    website: 'https://national-museum-of-korea.vercel.app',
   },
 ]

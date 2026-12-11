@@ -70,6 +70,7 @@ function ProjectLink({ href, children, primary = false }) {
 
 export default function Works() {
     const sectionRef = useRef(null)
+    const touchNavigationRef = useRef({ pending: false, until: 0 })
 
     const [activeIndex, setActiveIndex] = useState(() => {
         try {
@@ -157,6 +158,102 @@ export default function Works() {
             )
         }
     }, [activeIndex])
+
+    // WORKS_TOUCH_NAVIGATION_V1: keep native reading scroll, change tracks at the edges.
+    useEffect(() => {
+        if (!touchNavigationRef.current.pending) return
+        touchNavigationRef.current.pending = false
+        if (!window.matchMedia('(max-width: 1279px)').matches) return
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        sectionRef.current?.scrollIntoView({
+            behavior: reduced ? 'instant' : 'smooth',
+            block: 'start',
+        })
+    }, [activeIndex])
+
+    useEffect(() => {
+        const section = sectionRef.current
+        if (!section || isQueueOpen) return
+        const responsive = window.matchMedia('(max-width: 1279px)')
+        let gesture = null
+
+        const start = (event) => {
+            gesture = null
+            if (!responsive.matches || event.touches.length !== 1 ||
+                performance.now() < touchNavigationRef.current.until) return
+            if (!(event.target instanceof Element) ||
+                event.target.closest('a, button, input, select, textarea, [contenteditable], .player-queue')) return
+
+            const rect = section.getBoundingClientRect()
+            const header = document.querySelector('.main-header')?.offsetHeight || 0
+            const viewport = window.innerHeight
+            const atTop = Math.abs(rect.top - header) <= 32
+            const fits = rect.height <= viewport - header + 24
+            const atBottom = rect.top <= header + 24 &&
+                rect.bottom <= viewport + 24 &&
+                (rect.bottom >= viewport - 72 || (fits && atTop))
+            const canNext = atBottom && activeIndex < projects.length - 1
+            const canPrevious = atTop && activeIndex > 0
+            if (!canNext && !canPrevious) return
+
+            const touch = event.touches[0]
+            gesture = { x: touch.clientX, y: touch.clientY, canNext, canPrevious, direction: 0 }
+        }
+
+        const move = (event) => {
+            if (!gesture) return
+            if (!responsive.matches || event.touches.length !== 1 || !event.cancelable) {
+                gesture = null
+                return
+            }
+            const touch = event.touches[0]
+            const dx = touch.clientX - gesture.x
+            const dy = gesture.y - touch.clientY
+            if (!gesture.direction) {
+                if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return
+                if (Math.abs(dy) <= Math.abs(dx) * 1.15 ||
+                    (dy > 0 && !gesture.canNext) || (dy < 0 && !gesture.canPrevious)) {
+                    gesture = null
+                    return
+                }
+                gesture.direction = Math.sign(dy)
+            }
+            event.preventDefault()
+        }
+
+        const end = (event) => {
+            const current = gesture
+            gesture = null
+            if (!current?.direction || event.touches.length !== 0 || !responsive.matches) return
+            const touch = event.changedTouches[0]
+            if (!touch) return
+            const dy = current.y - touch.clientY
+            const dx = touch.clientX - current.x
+            if (event.cancelable) event.preventDefault()
+            if (Math.abs(dy) < 48 || Math.abs(dy) <= Math.abs(dx) * 1.15 ||
+                Math.sign(dy) !== current.direction) return
+
+            const nextIndex = activeIndex + current.direction
+            if (nextIndex < 0 || nextIndex >= projects.length) return
+            touchNavigationRef.current.pending = true
+            touchNavigationRef.current.until = performance.now() + 550
+            setActiveIndex(nextIndex)
+            setElapsed(0)
+            setIsQueueOpen(false)
+        }
+
+        const cancel = () => { gesture = null }
+        section.addEventListener('touchstart', start, { passive: true })
+        section.addEventListener('touchmove', move, { passive: false })
+        section.addEventListener('touchend', end, { passive: false })
+        section.addEventListener('touchcancel', cancel, { passive: true })
+        return () => {
+            section.removeEventListener('touchstart', start)
+            section.removeEventListener('touchmove', move)
+            section.removeEventListener('touchend', end)
+            section.removeEventListener('touchcancel', cancel)
+        }
+    }, [activeIndex, isQueueOpen])
 
     // ========================================
     // 2. 화면 진입 감지
