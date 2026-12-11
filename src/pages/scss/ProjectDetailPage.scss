@@ -259,7 +259,6 @@
     .detail-section-heading {
         display: flex;
         flex-direction: column;
-        gap: 12px;
 
         h2 {
             @include text-style(
@@ -293,7 +292,6 @@
     .detail-analysis-item {
         display: flex;
         flex-direction: column;
-        gap: 14px;
 
         h3 {
             @include text-style(
@@ -320,7 +318,6 @@
     .detail-role-card {
         display: flex;
         flex-direction: column;
-        gap: 16px;
 
         padding: 30px 26px;
 
@@ -354,7 +351,6 @@
     .detail-tech-stack {
         display: flex;
         flex-direction: column;
-        gap: 24px;
 
         > p:first-child {
             @include text-style(
@@ -485,7 +481,6 @@
     .detail-feature-description {
         display: flex;
         flex-direction: column;
-        gap: 20px;
 
         h3 {
             @include text-style(
@@ -554,7 +549,6 @@
     .detail-troubleshooting-item {
         display: flex;
         flex-direction: column;
-        gap: 24px;
 
         .detail-issue-title {
             @include text-style(
@@ -780,7 +774,6 @@
         }
 
         .detail-analysis-item {
-            gap: 10px;
 
             h3 {
                 font-size: 21px;
@@ -819,7 +812,6 @@
         }
 
         .detail-feature-description {
-            gap: 14px;
 
             h3 {
                 font-size: 24px;
@@ -944,12 +936,8 @@
     .detail-compact-review {
         display: flex;
         flex-direction: column;
-        gap: 28px;
     }
 
-    .detail-troubleshooting-item {
-        gap: 28px;
-    }
 
     .detail-feature-tech {
         @include text-style(
@@ -970,9 +958,6 @@
             gap: 20px 12px;
         }
 
-        .detail-compact-review {
-            gap: 16px;
-        }
 
         .detail-feature-tech {
             font-size: 14px;
@@ -1156,3 +1141,5 @@
     }
 }
 // PORTFOLIO_TEACHER_FEEDBACK_V2_20261211
+
+// PORTFOLIO_FINAL_CLEANUP_20261211

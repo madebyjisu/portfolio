@@ -485,16 +485,9 @@
         }
 
         .skill-icons {
-            justify-content: flex-start;
             margin-block: 24px;
         }
     }
-}
-// PORTFOLIO_MOBILE_POLISH_V1: center all icon groups on tablet/mobile.
-@media (max-width: 1279px) {
-  .skill .skill-icons {
-    justify-content: center;
-  }
 }
 
 // PORTFOLIO_SKILL_CONTINUOUS_V1 — desktop motion only.
@@ -518,3 +511,5 @@
         }
     }
 }
+
+// PORTFOLIO_FINAL_CLEANUP_20261211

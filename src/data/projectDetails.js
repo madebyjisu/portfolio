@@ -3,7 +3,7 @@ import { nationalMuseum } from './nationalMuseum.js'
 const smallstuffPath = '/images/projects/smallstuff'
 
 const smallstuff = {
-    tagline: '반려동물 맞춤 쇼핑 경험을 위한 웹사이트 보완',
+    tagline: '좋은 점은 지키고, 고르는 과정은 보완하다.',
 
     cover: {
         laptop: `${smallstuffPath}/smallstuff-mockup-laptop.png`,
@@ -15,13 +15,13 @@ const smallstuff = {
         ['PERIOD', '2026.11 – 12'],
         ['CONTRIBUTION', '100%'],
         ['WORK HOURS', '약 160h'],
-        ['ROLE', '기획 · 디자인 · 개발'],
+        ['ROLE', '기획 · 디자인 · 퍼블리싱 · 개발'],
     ],
 
     // 01. OVERVIEW
     overview: {
         description:
-            '반려견의 신체 치수와 생활 환경을 고려해 보호자가 상품을 더 확신 있게 선택하도록 개선했습니다.',
+            '반려견의 신체 치수와 생활 환경에 맞는 상품 선택부터 주문, 선물하기, 구매 후 관리까지 연결되는 쇼핑 흐름을 구현했습니다.',
 
         items: [
             {
@@ -37,7 +37,7 @@ const smallstuff = {
             {
                 label: 'DIRECTION',
                 title: '브랜드 아이덴티티 유지',
-                body: '사진 중심의 무채색 디자인은 유지하고, 상품 선택과 구매 과정에 필요한 기능을 보완했습니다.',
+                body: '사진 중심의 무채색 디자인을 유지하면서 상품 비교, 반복되는 주문 정보 입력 및 구매 후 관리 동선을 보완했습니다.',
             },
         ],
     },
@@ -46,7 +46,7 @@ const smallstuff = {
     role: {
         title: '기획부터 구현까지',
         description:
-            '서비스 분석, UI 설계, 웹 구현 및 배포까지 전 과정을 단독으로 담당했습니다.',
+            '서비스 분석, UI 설계, 웹퍼블리싱, 프런트엔드 구현 및 배포까지 전 과정을 단독으로 담당했습니다.',
 
         items: [
             {
@@ -62,12 +62,12 @@ const smallstuff = {
             {
                 label: '03 DEVELOPMENT',
                 title: '웹 구현',
-                body: 'React · TypeScript · SCSS · Firebase 연동 및 상태 관리 · Vercel 배포',
+                body: 'React · TypeScript · SCSS 기반 반응형 구현 · Firebase 연동 및 상태 관리 · Vercel 배포',
             },
         ],
 
         techStack:
-            'Figma / React / TypeScript / SCSS / Zustand / Firebase / Gemini API / Vercel',
+            'Figma / React / TypeScript / SCSS / Zustand / Firebase / Gemini (Firebase AI Logic) / Swiper / Vercel',
     },
 
     // 03. FEATURES
@@ -75,7 +75,7 @@ const smallstuff = {
         {
             title: '반려견 맞춤 사이즈 비교',
             description:
-                '상품 실측표에서 선택한 사이즈와 추천 사이즈를 구분하고, 등록한 반려견의 목둘레·가슴둘레·등길이를 불러와 상품 치수와 비교하도록 구현했습니다. 계단 상품에도 높이 비교 기능을 적용했습니다.',
+                '상품별 치수 측정 안내 이미지와 실측표를 제공하고, 등록한 반려견의 목둘레·가슴둘레·등길이를 상품 치수와 비교해 추천 사이즈를 안내합니다. 계단 상품은 반려견 체형과 단 높이 등 규격을 비교하도록 구현했습니다.',
             technology:
                 'React · TypeScript · 상품 JSON · Firebase',
 
@@ -93,9 +93,9 @@ const smallstuff = {
         },
 
         {
-            title: '회원 인증 및 반려견 정보 관리',
+            title: '회원 인증 및 마이페이지 관리',
             description:
-                '이메일·Google 로그인과 회원별 데이터 관리를 구현했습니다. 마이페이지에 등록한 반려견 정보는 상품 비교 기능과 연동되어 치수를 반복 입력하지 않아도 됩니다.',
+                '이메일·Google 로그인과 회원별 데이터 관리를 구현했습니다. 등록한 반려견 정보는 상품 비교에 활용하고, 기본 주문자 정보와 배송지는 저장하여 일반 주문서에 자동으로 불러오도록 연결했습니다.',
             technology: 'Firebase Auth · Firestore · Zustand',
 
             layout: 'stack',
@@ -112,9 +112,9 @@ const smallstuff = {
         },
 
         {
-            title: '장바구니 · 주문 · 가상 결제',
+            title: '주문 · 가상 결제 및 구매 후 관리',
             description:
-                '선택한 상품 옵션과 수량을 장바구니에 저장하고, 주문 화면의 쿠폰·적립금 및 결제 금액과 연동했습니다. 선물하기와 교환·반품 신청 흐름도 구현했습니다.',
+                '상품 옵션·수량과 쿠폰·적립금을 주문 금액에 연동하고, 30,000원 선물 쿠폰의 남은 금액은 가상 결제 완료 시 적립금으로 전환합니다. 선물은 직접 배송지를 입력하거나 수령인이 공유 링크에서 등록할 수 있으며, 주문내역의 상품별 교환·반품 신청과 조건에 따른 배송지 변경도 구현했습니다.',
             technology: 'React · Zustand · Firestore',
 
             layout: 'pair',
@@ -133,8 +133,8 @@ const smallstuff = {
         {
             title: 'AI 쇼핑 상담',
             description:
-                '상품 탐색 중 상담 패널에서 사이즈·배송 등 궁금한 내용을 질문할 수 있습니다. Gemini API와 상품 데이터를 연동해 답변과 관련 상품 추천을 제공하도록 구현했습니다.',
-            technology: 'Gemini API · TypeScript',
+                '상품 탐색 중 상담 패널에서 사이즈·배송 등 궁금한 내용을 질문할 수 있습니다. Firebase AI Logic의 Gemini와 상품 데이터를 연동하고, 판매 중이며 품절되지 않은 상품을 추천 후보로 제한했습니다.',
+            technology: 'Firebase AI Logic · Gemini · TypeScript',
 
             layout: 'chat',
             images: [
@@ -230,7 +230,7 @@ const smallstuff = {
 
     // 06. REVIEW
     review: {
-        body: '기획한 기능을 실제 데이터와 연결하며 UI뿐 아니라 상태 관리와 데이터 구조가 사용자 경험에 중요한 영향을 준다는 점을 배웠습니다. 공통 UI와 반응형 레이아웃을 설계하며 유지보수까지 고려한 구현 방식을 고민했습니다.',
+        body: '기획한 화면을 실제 데이터와 연결하며 UI뿐 아니라 상태 관리와 데이터 일관성이 사용자 경험에 중요하다는 점을 배웠습니다. 공통 UI와 반응형 레이아웃을 설계하고, 피드백을 반영해 배송지 입력과 주문 관리 동선을 보완했습니다. 가상 결제 기반의 시연용 프로젝트이며 실제 결제·배송·환불은 구현 범위에 포함하지 않았습니다.',
 
         nextStep:
             '실제 사용성 테스트를 통한 맞춤 비교 기준 검증 및 접근성 보완',

@@ -865,7 +865,6 @@
     .player-button { width: clamp(30px, 10cqw, 42px); height: clamp(30px, 10cqw, 42px); }
     .project-concept { font-size: 18px; }
     .project-description { font-size: 15px; }
-    .project-metadata > div { grid-template-columns: 94px minmax(0,1fr); }
     .project-links { gap: 8px 16px; }
     .project-link, .project-link.primary { font-size: 15px; }
   }
@@ -890,3 +889,4 @@
   }
 }
 
+// PORTFOLIO_FINAL_CLEANUP_20261211

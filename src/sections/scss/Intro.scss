@@ -261,10 +261,6 @@
       transform: none;
     }
     .lp { top: 0; width: 82%; }
-    .lp-title { font-size: clamp(15px, 3.2vw, 32px); }
-    .lp-signature { font-size: clamp(17px, 3.6vw, 36px); }
-    .lp-slogan { font-size: clamp(12px, 2.3vw, 24px); }
-    .lp-copyright, .lp-edition { font-size: clamp(7px, 1.15vw, 12px); }
     .cover {
       position: relative; inset: auto; width: 100%; height: auto;
       display: flex; flex-direction: column; align-items: stretch;
@@ -279,8 +275,8 @@
     .cover-nav { width: 100%; }
     .nav-list { gap: clamp(10px, 2vw, 20px); }
     .nav-list li { gap: 12px; }
-    .nav-title { font-size: clamp(12px, 2vw, 20px); white-space: nowrap; }
-    .nav-desc { font-size: clamp(10px, 1.5vw, 15px); text-align: right; }
+    .nav-title { white-space: nowrap; }
+    .nav-desc { text-align: right; }
     .cover-footer { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-top: 6px; }
     .cover-scroll { font-size: 13px; padding-bottom: 16px; }
     .cover-scroll img { top: auto; bottom: 0; width: 12px; }
@@ -322,8 +318,6 @@
   .intro {
     .cover { padding: 20px 16px 22px; gap: 14px; grid-template-rows: auto minmax(150px, auto) auto; }
     .cover-logo { width: clamp(100px, 36%, 180px); }
-    .nav-title { font-size: clamp(10px, 2.9vw, 15px); }
-    .nav-desc { font-size: clamp(9px, 2.55vw, 13px); }
     .nav-list { gap: 14px; }
   }
 }
@@ -411,3 +405,5 @@
     }
   }
 }
+
+// PORTFOLIO_FINAL_CLEANUP_20261211
