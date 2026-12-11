@@ -568,3 +568,92 @@
     padding-top: 18px;
   }
 }
+
+// PORTFOLIO_TEACHER_FEEDBACK_20261211 — readable album, same LP concept.
+@media (min-width: 1280px) {
+    .about {
+        padding: 32px 48px;
+        .about-stage {
+            --about-sleeve-size: clamp(650px, 47vw, 890px);
+            max-width: 1400px;
+            aspect-ratio: auto;
+        }
+        .about-record {
+            left: 50%; top: 50%;
+            width: var(--about-sleeve-size);
+            translate: -68% -50%;
+        }
+        .about-album {
+            box-sizing: border-box;
+            position: relative; inset: auto;
+            width: var(--about-sleeve-size);
+            max-width: 100%;
+            min-height: var(--about-sleeve-size);
+            aspect-ratio: auto;
+            margin-inline: auto;
+            padding: clamp(36px, 3.8vw, 76px);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(110px, 138px);
+            grid-template-rows: auto auto auto auto;
+            align-content: space-between;
+            gap: clamp(24px, 2vw, 36px) 28px;
+        }
+        .about-title, .about-description, .about-profile,
+        .about-history, .about-traits {
+            position: relative; inset: auto; width: auto; min-width: 0;
+        }
+        .about-title {
+            grid-column: 1 / -1;
+            font-size: clamp(46px, 3.333vw, 64px);
+            line-height: 1.15;
+        }
+        .about-description {
+            grid-column: 1;
+            font-size: clamp(16px, .94vw, 18px);
+            line-height: 1.65;
+            gap: 12px;
+        }
+        .about-profile { width: 100%; align-self: start; }
+        .about-album:has(.about-profile:empty) {
+            .about-profile { display: none; }
+            .about-description { grid-column: 1 / -1; }
+        }
+        .about-history {
+            grid-column: 1 / -1;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+            gap: 24px;
+            font-size: clamp(15px, .84vw, 16px);
+            line-height: 1.6;
+            ul { min-width: 0; overflow-wrap: anywhere; }
+            li { line-height: 1.6; }
+            li + li { margin-top: 10px; }
+            .education-list {
+                padding-left: 16px;
+                &::before { left: 4px; top: .8em; bottom: .8em; }
+                li::before { left: -12px; top: .8em; width: 5px; }
+            }
+        }
+        .about-traits { grid-column: 1 / -1; gap: 16px; }
+        .trait-item {
+            min-width: 0;
+            h3 { font-size: clamp(20px, 1.36vw, 26px); margin-bottom: 10px; line-height: 1.25; }
+            p { font-size: clamp(15px, .89vw, 17px); line-height: 1.6; overflow-wrap: anywhere; }
+        }
+    }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+    .about {
+        .about-description { font-size: 17px; line-height: 1.7; gap: 14px; }
+        .about-history { font-size: 15px; }
+        .trait-item h3 { font-size: 22px; margin-bottom: 10px; }
+        .trait-item p { font-size: 16px; line-height: 1.6; }
+    }
+}
+@media (max-width: 767px) {
+    .about {
+        .about-description { font-size: 16px; line-height: 1.7; gap: 14px; }
+        .about-history { font-size: 15px; line-height: 1.65; }
+        .trait-item { p { font-size: 15px; line-height: 1.6; } }
+    }
+}
+

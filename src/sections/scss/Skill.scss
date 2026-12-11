@@ -94,7 +94,7 @@
         margin-top: 3.9cqw;
 
         background: $color-text;
-        color: $color-accent-on-dark;
+        color: #fff;
 
         font-size: 1.042cqw;
 
@@ -495,4 +495,26 @@
   .skill .skill-icons {
     justify-content: center;
   }
+}
+
+// PORTFOLIO_SKILL_CONTINUOUS_V1 — desktop motion only.
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    .skill .skill-card-track {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        will-change: transform;
+
+        &.is-dragging { cursor: grabbing; }
+
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+
+        &:focus-visible {
+            outline: none;
+            .skill-card { outline: 2px solid $color-accent-on-dark; outline-offset: -2px; }
+        }
+    }
 }

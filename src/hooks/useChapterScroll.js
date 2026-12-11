@@ -98,7 +98,7 @@ export default function useChapterScroll() {
             const indexY = getIndexY(intro)
             // INTRO → INDEX only: give the LP transition more time to breathe.
             const isIntroToIndex = start < indexY - tolerance && Math.abs(end - indexY) <= tolerance
-            const duration = isIntroToIndex ? 2000 : (Math.min(start, end) < indexY - tolerance ? 720 : 500)
+            const duration = isIntroToIndex ? 3000 : (Math.min(start, end) < indexY - tolerance ? 720 : 500) // PORTFOLIO_TEACHER_FEEDBACK_20261211
             const startedAt = performance.now()
             moving = true
             const tick = now => {

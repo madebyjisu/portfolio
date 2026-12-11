@@ -1029,3 +1029,130 @@
   }
 }
 
+// PORTFOLIO_TEACHER_FEEDBACK_20261211 — shared editorial hierarchy.
+// Teacher reference: close label/title, breathing room before copy, separate stack.
+.project-detail-page {
+    --detail-label-size: 14px;
+    --detail-section-title-size: 40px;
+    --detail-subtitle-size: 24px;
+    --detail-feature-title-size: 32px;
+    --detail-body-size: 18px;
+    --detail-body-gap: 12px;
+    --detail-group-gap: 36px;
+    --detail-feature-gap: 64px;
+
+    .detail-label { font-size: var(--detail-label-size); line-height: 1.4; font-weight: 600; }
+    .detail-cover-title {
+        gap: 0;
+        h1 { margin-top: 8px; line-height: 1.18; }
+        h2 { margin-top: 12px; line-height: 1.4; }
+        > p:not(.detail-label) { font-size: var(--detail-body-size); line-height: 1.65; margin-top: 12px; }
+        .detail-cover-buttons { margin-top: 24px; }
+    }
+    .detail-metadata {
+        dt { font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+        dd { line-height: 1.5; }
+    }
+    .detail-section > .detail-inner { gap: var(--detail-group-gap); }
+    .detail-section-heading {
+        gap: 0;
+        h2 { font-size: var(--detail-section-title-size); line-height: 1.35; margin-top: 8px; word-break: keep-all; }
+        .detail-heading-description { margin-top: 10px; }
+    }
+    .detail-heading-description, .detail-body {
+        font-size: var(--detail-body-size); line-height: 1.7;
+    }
+    .detail-analysis-item, .detail-role-card, .detail-feature-description {
+        gap: 0;
+        min-width: 0;
+        h3 { margin-top: 4px; line-height: 1.4; }
+        > p:not(.detail-label) {
+            margin-top: var(--detail-body-gap);
+            font-size: var(--detail-body-size);
+            line-height: 1.7;
+        }
+    }
+    .detail-analysis-item h3, .detail-role-card h3 {
+        font-size: var(--detail-subtitle-size); font-weight: 600;
+    }
+    .detail-role-card { min-height: 0; }
+    .detail-tech-stack {
+        gap: 10px;
+        > p:first-child { font-size: 17px; line-height: 1.4; }
+        > p:last-child { font-size: 24px; line-height: 1.55; overflow-wrap: anywhere; }
+    }
+    .detail-feature-list { gap: var(--detail-feature-gap); margin-top: 8px; }
+    .detail-feature-description {
+        h3 { font-size: var(--detail-feature-title-size); line-height: 1.35; }
+        hr { margin-block: 20px 10px; }
+    }
+    .detail-feature-tech { font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+    .detail-image figcaption { font-size: 14px; line-height: 1.5; }
+    .detail-device-grid .detail-image figcaption { font-size: 17px; }
+    .detail-troubleshooting-item {
+        gap: 0;
+        .detail-issue-title { font-size: 30px; line-height: 1.4; word-break: keep-all; }
+        > .detail-label + .detail-issue-title { margin-top: 4px; }
+        > .detail-three-columns { margin-top: 28px; }
+        > hr { margin-top: 30px; }
+        & + .detail-troubleshooting-item { padding-top: 8px; }
+    }
+    .detail-review-body { font-size: 20px; line-height: 1.75; }
+    &.compact {
+        .detail-cover-title h1 { line-height: 1.18; }
+        .detail-section > .detail-inner { gap: var(--detail-group-gap); }
+        .detail-feature-list { gap: var(--detail-feature-gap); margin-top: 8px; }
+        .detail-troubleshooting-item { gap: 0; }
+        .detail-feature-tech { font-size: 16px; line-height: 1.65; }
+        .detail-compact-review { gap: 8px; }
+    }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+    .project-detail-page {
+        --detail-section-title-size: 36px;
+        --detail-subtitle-size: 23px;
+        --detail-feature-title-size: 28px;
+        --detail-body-size: 17px;
+        --detail-body-gap: 12px;
+        --detail-group-gap: 30px;
+        --detail-feature-gap: 52px;
+        .detail-tech-stack { gap: 10px; > p:last-child { font-size: 22px; } }
+        .detail-troubleshooting-item .detail-issue-title { font-size: 26px; }
+    }
+}
+@media (max-width: 1023px) {
+    .project-detail-page .detail-three-columns { gap: 28px; }
+}
+@media (max-width: 767px) {
+    .project-detail-page {
+        --detail-label-size: 13px;
+        --detail-section-title-size: 29px;
+        --detail-subtitle-size: 21px;
+        --detail-feature-title-size: 25px;
+        --detail-body-size: 16px;
+        --detail-body-gap: 10px;
+        --detail-group-gap: 28px;
+        --detail-feature-gap: 44px;
+        .detail-section-heading h2 { margin-top: 6px; }
+        .detail-heading-description { margin-top: 8px; }
+        .detail-cover-title {
+            h1, h2 { margin-top: 8px; }
+            > p:not(.detail-label) { margin-top: 10px; }
+            .detail-cover-buttons { margin-top: 20px; }
+        }
+        .detail-metadata dt { font-size: 12px; }
+        .detail-tech-stack { gap: 8px; > p:first-child { font-size: 14px; } > p:last-child { font-size: 19px; } }
+        .detail-feature-description hr { margin-block: 16px 8px; }
+        .detail-feature-tech, &.compact .detail-feature-tech { font-size: 14px; }
+        .detail-image figcaption { font-size: 12px; }
+        .detail-device-grid .detail-image figcaption { font-size: 14px; }
+        .detail-troubleshooting-item {
+            .detail-issue-title { font-size: 23px; }
+            > .detail-three-columns { margin-top: 20px; }
+            > hr { margin-top: 24px; }
+        }
+        .detail-review-body { font-size: 17px; }
+        &.compact .detail-compact-review { gap: 8px; }
+    }
+}
+// PORTFOLIO_TEACHER_FEEDBACK_V2_20261211
