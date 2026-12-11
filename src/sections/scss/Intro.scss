@@ -398,3 +398,16 @@
     .nav-desc { font-size: clamp(9px, 2.25cqw, 15px); }
   }
 }
+
+@media (max-width: 1279px) {
+  .intro {
+    .lp-slogan {
+      top: 32.5%;
+    }
+
+    .lp-edition {
+      top: 44%;
+      line-height: 1.2;
+    }
+  }
+}
