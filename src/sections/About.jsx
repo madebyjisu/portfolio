@@ -4,13 +4,14 @@ import './scss/About.scss'
 
 const education = [
     '이젠아카데미 UXUI디자인 웹 프론트엔드개발 부트캠프',
+    '그린컴퓨터아트학원 디지털 시각편집디자인 과정 수료',
     '국립강릉원주대학교 환경조경학과 입학',
     '예일디자인고등학교 실내장식디자인과',
 ]
 
 const certificates = [
-    'GTQ(그래픽기술자격 포토샵) 1급',
-    'GTQi(그래픽기술자격 일러스트) 1급',
+    'GTQ 포토샵 1급',
+    'GTQi 일러스트 1급',
 ]
 
 const traits = [

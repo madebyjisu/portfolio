@@ -616,3 +616,16 @@
 }
 
 // PORTFOLIO_FINAL_CLEANUP_20261211
+
+.about {
+    .about-history {
+        li {
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+
+        .certificate-list li {
+            white-space: nowrap;
+        }
+    }
+}
