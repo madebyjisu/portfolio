@@ -198,7 +198,13 @@ export default function ProjectDetailPage() {
           </Link>
 
           <h1>{project.title}</h1>
-          <p>상세 페이지 준비 중입니다.</p>
+          {project.pdf ? (
+            <a href={project.pdf} target="_blank" rel="noopener noreferrer">
+              VIEW PORTFOLIO ↗
+            </a>
+          ) : (
+            <p>상세 페이지 준비 중입니다.</p>
+          )}
         </main>
       </div>
     )
@@ -511,7 +517,13 @@ export default function ProjectDetailPage() {
             </Link>
           )}
 
-          {nextProject ? (
+          {nextProject?.pdf ? (
+            <a href={nextProject.pdf} target="_blank" rel="noopener noreferrer">
+              NEXT TRACK {nextProject.number}
+              {' / '}
+              {nextProject.track} →
+            </a>
+          ) : nextProject ? (
             <Link
               to={`/projects/${nextProject.slug}`}
             >

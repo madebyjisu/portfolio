@@ -315,11 +315,11 @@ export default function Works() {
 
                 {/* 좌우 아카이브 문구 */}
                 <span className="works-archive">
-                    DESIGN ARCHIVE · 2026
+                    DESIGN ARCHIVE · 2024–2026
                 </span>
 
                 <span className="works-track-count">
-                    SELECTED WORKS — {project.number} / 03
+                    SELECTED WORKS — {project.number} / {String(projects.length).padStart(2, '0')}
                 </span>
 
                 {/* 왼쪽 LP 플레이어 */}
@@ -344,7 +344,7 @@ export default function Works() {
                         <div className="player-cover">
                             <img
                                 src={project.cover}
-                                alt={`${project.name} 메인 화면`}
+                                alt={project.pdf ? 'DOONUT 브랜드 간판 목업' : `${project.name} 메인 화면`}
                             />
                         </div>
 
@@ -502,27 +502,29 @@ export default function Works() {
                     {/* 프로젝트 이동 링크 */}
                     <div className="project-links">
 
-                        <Link
-                            className="project-link"
-                            to={`/projects/${project.slug}`}
-                        >
-                            VIEW DETAILS
-                            <img
-                                src={icons.arrowUpRight}
-                                alt=""
-                            />
-                        </Link>
+                        {project.pdf ? (
+                            <ProjectLink href={project.pdf} primary>
+                                VIEW PORTFOLIO
+                            </ProjectLink>
+                        ) : (
+                            <>
+                                <Link
+                                    className="project-link"
+                                    to={`/projects/${project.slug}`}
+                                >
+                                    VIEW DETAILS
+                                    <img src={icons.arrowUpRight} alt="" />
+                                </Link>
 
-                        <ProjectLink href={project.github}>
-                            GITHUB
-                        </ProjectLink>
+                                <ProjectLink href={project.github}>
+                                    GITHUB
+                                </ProjectLink>
 
-                        <ProjectLink
-                            href={project.website}
-                            primary
-                        >
-                            PLAY PROJECT
-                        </ProjectLink>
+                                <ProjectLink href={project.website} primary>
+                                    PLAY PROJECT
+                                </ProjectLink>
+                            </>
+                        )}
 
                     </div>
                 </article>
