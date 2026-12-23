@@ -250,14 +250,14 @@ export default function ProjectDetailPage() {
                 <DetailProjectButton
                   href={project.github}
                 >
-                  GITHUB ↗
+                  GITHUB 
                 </DetailProjectButton>
 
                 <DetailProjectButton
                   href={project.website}
                   filled
                 >
-                  PLAY PROJECT ↗
+                  PLAY PROJECT 
                 </DetailProjectButton>
               </div>
             </div>

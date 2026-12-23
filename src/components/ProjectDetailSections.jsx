@@ -192,6 +192,7 @@ export function DetailProjectButton({
                 aria-disabled="true"
             >
                 {children}
+                <span className="detail-project-arrow" aria-hidden="true" />
             </span>
         )
     }
@@ -204,6 +205,7 @@ export function DetailProjectButton({
             rel="noopener noreferrer"
         >
             {children}
+            <span className="detail-project-arrow" aria-hidden="true" />
         </a>
     )
 }
